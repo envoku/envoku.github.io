@@ -1,0 +1,20 @@
+---
+import { COPY } from '../data/site';
+
+const t = COPY.en;
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">envoku</a>
+    <nav class="nav-group" aria-label="Primary">
+      <a class="nav-link" href="#qel" data-i18n="navQel">{t.navQel}</a>
+      <a class="nav-link nav-link-hide-sm" href="#about" data-i18n="navAbout">{t.navAbout}</a>
+      <a class="nav-link nav-link-hide-sm" href="#contact" data-i18n="navContact">{t.navContact}</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>

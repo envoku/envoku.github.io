@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import HashObjectDemo from '../components/HashObjectDemo.astro';
+import QelShowcase from '../components/QelShowcase.astro';
+import { COPY } from '../data/site';
+
+const t = COPY.en;
+---
+
+<BaseLayout title={t.pageTitle} description={t.pageDescription}>
+  <div id="top"></div>
+  <Nav />
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid hero-enter">
+        <div>
+          <h1 class="hero-title">
+            <span data-i18n="heroTitle">{t.heroTitle}</span>
+            <span class="hero-kaomoji" aria-hidden="true">(￣▽￣)ノ</span>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">{t.heroLead}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#qel" data-i18n="heroPrimaryCta">{t.heroPrimaryCta}</a>
+            <a
+              class="btn btn-quiet"
+              href="https://github.com/envoku"
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="heroSecondaryCta"
+            >{t.heroSecondaryCta}</a>
+          </div>
+        </div>
+
+        <HashObjectDemo />
+      </div>
+    </section>
+
+    <QelShowcase />
+
+    <section id="about" class="band-surface">
+      <div class="wrap about-grid">
+        <div>
+          <h2 class="section-title" data-i18n="aboutTitle">{t.aboutTitle}</h2>
+          <div class="about-prose">
+            <p data-i18n="aboutP1">{t.aboutP1}</p>
+            <p data-i18n="aboutP2">{t.aboutP2}</p>
+          </div>
+        </div>
+
+        <aside class="focus-panel">
+          <h3 class="focus-heading" data-i18n="focusTitle">{t.focusTitle}</h3>
+          <div class="focus-items" id="focus-items">
+            {t.focusItems.map((item) => (
+              <div class="focus-item">{item}</div>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="band-ground">
+    <div class="wrap footer-inner">
+      <p class="footer-note">
+        <span data-i18n="footerNote">{t.footerNote}</span>
+        <span aria-hidden="true"> (・ω・)</span>
+      </p>
+      <div class="footer-links">
+        <a
+          class="btn btn-quiet"
+          href="https://github.com/envoku"
+          target="_blank"
+          rel="noreferrer"
+          data-i18n="footerGithub"
+        >{t.footerGithub}</a>
+        <button class="btn btn-quiet" type="button" id="copy-email-btn">envoku@icloud.com</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</BaseLayout>
