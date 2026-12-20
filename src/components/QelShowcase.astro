@@ -6,19 +6,39 @@ const t = COPY.en;
 
 <section id="qel" class="band-recessed">
   <div class="wrap">
-    <div class="qel-head">
-      <h2 class="qel-title">Qel</h2>
-      <span class="qel-meta" data-i18n="qelMeta">{t.qelMeta}</span>
+    <div class="qel-top">
+      <div>
+        <div class="qel-heading-group">
+          <h2 class="qel-title">Qel</h2>
+          <span class="qel-meta" data-i18n="qelMeta">{t.qelMeta}</span>
+        </div>
+        <p class="qel-summary" data-i18n="qelSummary">{t.qelSummary}</p>
+      </div>
+      <div class="qel-links">
+        <a
+          class="btn btn-primary"
+          href="https://github.com/envoku/qel"
+          target="_blank"
+          rel="noreferrer"
+          data-i18n="qelRepoBtn"
+        >{t.qelRepoBtn}</a>
+        <a
+          class="btn btn-quiet"
+          href="https://github.com/envoku/qel/blob/main/docs/BENCHMARKS.md"
+          target="_blank"
+          rel="noreferrer"
+          data-i18n="qelDocsBtn"
+        >{t.qelDocsBtn}</a>
+      </div>
     </div>
-
-    <p class="qel-summary" data-i18n="qelSummary">{t.qelSummary}</p>
 
     <div class="install-bar">
       <code class="install-cmd" id="install-cmd">{INSTALL_CMD}</code>
       <button class="copy-mini" type="button" id="copy-install-btn" data-i18n="copy">{t.copy}</button>
     </div>
 
-    <div class="tab-strip" role="tablist" aria-label="qel details">
+    <div class="tab-area">
+      <div class="tab-strip" role="tablist" aria-label="qel details">
       <button
         class="tab-btn"
         type="button"
@@ -116,22 +136,6 @@ const t = COPY.en;
         </div>
       </div>
     </div>
-
-    <div class="qel-links">
-      <a
-        class="btn btn-primary"
-        href="https://github.com/envoku/qel"
-        target="_blank"
-        rel="noreferrer"
-        data-i18n="qelRepoBtn"
-      >{t.qelRepoBtn}</a>
-      <a
-        class="btn btn-quiet"
-        href="https://github.com/envoku/qel/blob/main/docs/BENCHMARKS.md"
-        target="_blank"
-        rel="noreferrer"
-        data-i18n="qelDocsBtn"
-      >{t.qelDocsBtn}</a>
     </div>
   </div>
 </section>
