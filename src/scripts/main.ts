@@ -224,9 +224,49 @@ function initTabs(): void {
   });
 }
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
+function initPwa(): void {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+        // Ignore registration failure on unsupported or non-secure origins.
+      });
+    });
+  }
+
+  const installBtn = document.getElementById('install-pwa-btn') as HTMLButtonElement | null;
+  if (!installBtn) return;
+
+  let deferredPrompt: BeforeInstallPromptEvent | null = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e as BeforeInstallPromptEvent;
+    installBtn.hidden = false;
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    await deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
+}
+
 initLangToggle();
 initHashDemo();
 initTabs();
+initPwa();
 
 bindCopyButton(
   document.getElementById('copy-install-btn'),

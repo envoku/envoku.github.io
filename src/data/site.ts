@@ -96,6 +96,7 @@ export const COPY = {
     footerNote: 'Still figuring out what to build next, and enjoying the detour',
     footerGithub: 'GitHub @Envoku',
     footerEmailCopied: 'Email copied',
+    installApp: 'Install app',
   },
   zh: {
     pageTitle: 'Envoku',
@@ -174,5 +175,6 @@ export const COPY = {
     footerNote: '还在琢磨下一个想做的东西，挺享受这段绕路',
     footerGithub: 'GitHub @Envoku',
     footerEmailCopied: '已复制邮箱',
+    installApp: '安装应用',
   },
 } as const;
