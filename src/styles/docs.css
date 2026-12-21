@@ -1,5 +1,5 @@
-/* Dual-language instant switching (zero flicker) */
-html[lang='en'] [data-lang='zh'] {
+/* Dual-language instant switching (zero flicker, mutually exclusive) */
+html:not([lang='zh-CN']) [data-lang='zh'] {
   display: none !important;
 }
 

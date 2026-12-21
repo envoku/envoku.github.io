@@ -2,11 +2,28 @@ import { initPwa } from './pwa';
 
 const STORAGE_KEY = 'envoku-lang';
 
+function syncDynamicLabels(lang: 'en' | 'zh'): void {
+  const shell = document.querySelector<HTMLElement>('[data-title-en]');
+  if (shell) {
+    const nextTitle = lang === 'zh' ? shell.dataset.titleZh : shell.dataset.titleEn;
+    if (nextTitle) document.title = nextTitle;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.code-block .copy-mini').forEach((btn) => {
+    if (btn.dataset.copied === 'true') {
+      btn.textContent = lang === 'zh' ? '已复制' : 'Copied';
+    } else {
+      btn.textContent = lang === 'zh' ? '复制' : 'Copy';
+    }
+  });
+}
+
 function applyLang(lang: 'en' | 'zh'): void {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === lang));
   });
+  syncDynamicLabels(lang);
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch {
@@ -16,6 +33,7 @@ function applyLang(lang: 'en' | 'zh'): void {
 
 function initLangToggle(): void {
   const initial: 'en' | 'zh' = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
+  syncDynamicLabels(initial);
   document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === initial));
     btn.addEventListener('click', () => {
@@ -92,8 +110,8 @@ function enhanceCodeBlocks(): void {
   });
 }
 
-initLangToggle();
-initMobileMenu();
 enhanceTables();
 enhanceCodeBlocks();
+initLangToggle();
+initMobileMenu();
 initPwa();

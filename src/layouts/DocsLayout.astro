@@ -6,13 +6,14 @@ import meta from '../generated/qel/meta.json';
 
 interface Props {
   title: string;
+  titleZh?: string;
   description: string;
   currentPath: string;
   sourceEn?: string;
   sourceZh?: string;
 }
 
-const { title, description, currentPath, sourceEn, sourceZh } = Astro.props;
+const { title, titleZh, description, currentPath, sourceEn, sourceZh } = Astro.props;
 const currentIndex = QEL_NAV.findIndex((item) => item.href === currentPath);
 const prevItem = currentIndex > 0 ? QEL_NAV[currentIndex - 1] : null;
 const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NAV[currentIndex + 1] : null;
@@ -21,7 +22,7 @@ const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NA
 <BaseLayout title={title} description={description}>
   <Nav inDocs={true} />
 
-  <div class="wrap docs-wrap docs-shell">
+  <div class="wrap docs-wrap docs-shell" data-title-en={title} data-title-zh={titleZh ?? title}>
     <div class="docs-mobile-bar">
       <button
         class="docs-menu-btn"

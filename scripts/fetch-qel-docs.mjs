@@ -62,10 +62,19 @@ async function fetchText(relPath) {
   return await fs.readFile(localPath, 'utf8');
 }
 
-function rewriteLinks(md, sourcePath) {
+function cleanMarkdown(md, sourcePath) {
   const sourceDir = path.posix.dirname(sourcePath);
 
-  return md.replace(/\]\(([^)\s]+)\)/g, (full, rawHref) => {
+  // Strip upstream repo's redundant language switcher line (our top nav switches live).
+  const withoutLangLine = md.replace(
+    /^\s*\[English\]\([^)]+\)\s*\|\s*\[?简体中文\]?(?:\([^)]+\))?\s*$\n*/m,
+    '',
+  ).replace(
+    /^\s*English\s*\|\s*\[简体中文\]\([^)]+\)\s*$\n*/m,
+    '',
+  );
+
+  return withoutLangLine.replace(/\]\(([^)\s]+)\)/g, (full, rawHref) => {
     if (
       rawHref.startsWith('http://') ||
       rawHref.startsWith('https://') ||
@@ -113,14 +122,14 @@ async function main() {
       fetchText(page.en).then((text) =>
         fs.writeFile(
           path.join(OUT_DIR, 'en', `${page.slug}.md`),
-          rewriteLinks(text, page.en),
+          cleanMarkdown(text, page.en),
           'utf8',
         ),
       ),
       fetchText(page.zh).then((text) =>
         fs.writeFile(
           path.join(OUT_DIR, 'zh', `${page.slug}.md`),
-          rewriteLinks(text, page.zh),
+          cleanMarkdown(text, page.zh),
           'utf8',
         ),
       ),

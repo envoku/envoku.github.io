@@ -37,7 +37,7 @@ export const COPY = {
     sketchHashLabel: 'SHA-1 digest',
     copy: 'Copy',
     copied: 'Copied',
-    qelMeta: 'v0.4.1 MIT OR Apache-2.0 Rust 2024',
+    qelMeta: 'v0.4.3 MIT OR Apache-2.0 Rust 2024',
     qelSummary:
       'A self-contained pure-Rust Git implementation covering the core client, object store, index, packfiles and delta chains, wire protocols v0 and v2, and native SSH and HTTPS transports — no curl, ssh, or OpenSSL binaries required (ง •̀_•́)ง',
     tabArchitecture: 'Architecture',
@@ -116,7 +116,7 @@ export const COPY = {
     sketchHashLabel: 'SHA-1 摘要',
     copy: '复制',
     copied: '已复制',
-    qelMeta: 'v0.4.1 MIT OR Apache-2.0 Rust 2024',
+    qelMeta: 'v0.4.3 MIT OR Apache-2.0 Rust 2024',
     qelSummary:
       '自包含的纯 Rust Git 实现，覆盖核心客户端、对象库、索引、packfile 与 delta 链、v0/v2 传输协议以及原生 SSH 与 HTTPS 传输，不依赖外部 curl、ssh 或 OpenSSL (ง •̀_•́)ง',
     tabArchitecture: '架构分层',
