@@ -1,5 +1,5 @@
 ---
-import { BENCHMARKS, COPY, INSTALL_CMD } from '../data/site';
+import { COPY, INSTALL_CMD } from '../data/site';
 
 const t = COPY.en;
 ---
@@ -15,13 +15,7 @@ const t = COPY.en;
         <p class="qel-summary" data-i18n="qelSummary">{t.qelSummary}</p>
       </div>
       <div class="qel-links">
-        <a
-          class="btn btn-primary"
-          href="/qel/"
-        >
-          <span data-lang="en">Read docs</span>
-          <span data-lang="zh">阅读文档</span>
-        </a>
+        <a class="btn btn-primary" href="/qel/" data-i18n="qelDocsBtn">{t.qelDocsBtn}</a>
         <a
           class="btn btn-quiet"
           href="https://github.com/envoku/qel"
@@ -37,105 +31,23 @@ const t = COPY.en;
       <button class="copy-mini" type="button" id="copy-install-btn" data-i18n="copy">{t.copy}</button>
     </div>
 
-    <div class="tab-area">
-      <div class="tab-strip" role="tablist" aria-label="qel details">
-      <button
-        class="tab-btn"
-        type="button"
-        role="tab"
-        id="tab-arch"
-        aria-controls="panel-arch"
-        aria-selected="true"
-        data-i18n="tabArchitecture"
-      >{t.tabArchitecture}</button>
-      <button
-        class="tab-btn"
-        type="button"
-        role="tab"
-        id="tab-bench"
-        aria-controls="panel-bench"
-        aria-selected="false"
-        data-i18n="tabBenchmarks"
-      >{t.tabBenchmarks}</button>
-      <button
-        class="tab-btn"
-        type="button"
-        role="tab"
-        id="tab-interop"
-        aria-controls="panel-interop"
-        aria-selected="false"
-        data-i18n="tabInterop"
-      >{t.tabInterop}</button>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="panel-arch" aria-labelledby="tab-arch">
-      <div class="layer-list" id="layer-list">
-        {t.layers.map((layer) => (
-          <div class="layer-row">
-            <span class="layer-name">{layer.name}</span>
-            <span class="layer-desc">{layer.desc}</span>
-          </div>
-        ))}
-      </div>
-      <p class="layer-note" data-i18n="archNote">{t.archNote}</p>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="panel-bench" aria-labelledby="tab-bench" hidden>
-      <p class="bench-intro" data-i18n="benchIntro">{t.benchIntro}</p>
-      <div class="bench-legend">
-        <span class="legend-item">
-          <span class="legend-swatch swatch-qel" aria-hidden="true"></span>
-          <span>Qel</span>
-        </span>
-        <span class="legend-item">
-          <span class="legend-swatch swatch-git" aria-hidden="true"></span>
-          <span>git 2.43.0</span>
-        </span>
-      </div>
-      <div class="bench-list">
-        {BENCHMARKS.map((item) => {
-          const max = Math.max(item.qelMs, item.gitMs);
-          const qelPct = Math.max(3, Math.round((item.qelMs / max) * 100));
-          const gitPct = Math.max(3, Math.round((item.gitMs / max) * 100));
-          return (
-            <div class="bench-row">
-              <span class="bench-op">{item.op}</span>
-              <div class="bench-bars">
-                <div class="bar-line">
-                  <div class="bar-track">
-                    <div class="bar-fill bar-fill-qel" style={`width: ${qelPct}%`}></div>
-                  </div>
-                  <span class="bar-val">{item.qelMs} ms</span>
-                </div>
-                <div class="bar-line">
-                  <div class="bar-track">
-                    <div class="bar-fill bar-fill-git" style={`width: ${gitPct}%`}></div>
-                  </div>
-                  <span class="bar-val">{item.gitMs} ms</span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-
-    <div class="tab-panel" role="tabpanel" id="panel-interop" aria-labelledby="tab-interop" hidden>
-      <div class="interop-grid">
-        <div class="interop-col">
-          <h3 data-i18n="interopVerifiedTitle">{t.interopVerifiedTitle}</h3>
-          <ul class="clean-list" id="interop-verified-list">
-            {t.interopVerified.map((item) => <li>{item}</li>)}
-          </ul>
+    <div class="principle-grid" id="principle-grid">
+      {t.principles.map((item) => (
+        <div class="principle-item">
+          <h3 class="principle-title">{item.title}</h3>
+          <p class="principle-desc">{item.desc}</p>
         </div>
-        <div class="interop-col">
-          <h3 data-i18n="interopLimitsTitle">{t.interopLimitsTitle}</h3>
-          <ul class="clean-list clean-list-muted" id="interop-limits-list">
-            {t.interopLimits.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-      </div>
+      ))}
     </div>
+
+    <div class="qel-docs-bridge">
+      <p class="qel-live-note" data-i18n="qelLiveNote">{t.qelLiveNote}</p>
+      <div class="qel-quick-links">
+        <a class="quick-pill" href="/qel/commands/" data-i18n="qelNavCommands">{t.qelNavCommands}</a>
+        <a class="quick-pill" href="/qel/architecture/" data-i18n="qelNavArch">{t.qelNavArch}</a>
+        <a class="quick-pill" href="/qel/protocol/" data-i18n="qelNavProtocol">{t.qelNavProtocol}</a>
+        <a class="quick-pill" href="/qel/benchmarks/" data-i18n="qelNavBench">{t.qelNavBench}</a>
+      </div>
     </div>
   </div>
 </section>

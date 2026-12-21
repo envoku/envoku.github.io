@@ -16,31 +16,23 @@ function getSavedLang(): Lang {
   return 'en';
 }
 
-function renderList(el: HTMLElement | null, items: readonly string[]): void {
+function renderPrinciples(
+  el: HTMLElement | null,
+  items: readonly { title: string; desc: string }[],
+): void {
   if (!el) return;
   el.replaceChildren(
-    ...items.map((text) => {
-      const li = document.createElement('li');
-      li.textContent = text;
-      return li;
-    }),
-  );
-}
-
-function renderLayers(el: HTMLElement | null, layers: readonly { name: string; desc: string }[]): void {
-  if (!el) return;
-  el.replaceChildren(
-    ...layers.map((layer) => {
-      const row = document.createElement('div');
-      row.className = 'layer-row';
-      const name = document.createElement('span');
-      name.className = 'layer-name';
-      name.textContent = layer.name;
-      const desc = document.createElement('span');
-      desc.className = 'layer-desc';
-      desc.textContent = layer.desc;
-      row.append(name, desc);
-      return row;
+    ...items.map((item) => {
+      const card = document.createElement('div');
+      card.className = 'principle-item';
+      const title = document.createElement('h3');
+      title.className = 'principle-title';
+      title.textContent = item.title;
+      const desc = document.createElement('p');
+      desc.className = 'principle-desc';
+      desc.textContent = item.desc;
+      card.append(title, desc);
+      return card;
     }),
   );
 }
@@ -72,9 +64,7 @@ function applyLang(lang: Lang): void {
     }
   });
 
-  renderLayers(document.getElementById('layer-list'), dict.layers);
-  renderList(document.getElementById('interop-verified-list'), dict.interopVerified);
-  renderList(document.getElementById('interop-limits-list'), dict.interopLimits);
+  renderPrinciples(document.getElementById('principle-grid'), dict.principles);
   renderFocus(document.getElementById('focus-items'), dict.focusItems);
 
   document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
@@ -193,41 +183,8 @@ function bindCopyButton(
   });
 }
 
-function initTabs(): void {
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-  if (tabs.length === 0) return;
-
-  const activate = (target: HTMLButtonElement): void => {
-    for (const tab of tabs) {
-      const selected = tab === target;
-      tab.setAttribute('aria-selected', String(selected));
-      const panelId = tab.getAttribute('aria-controls');
-      if (panelId) {
-        const panel = document.getElementById(panelId);
-        if (panel) panel.hidden = !selected;
-      }
-    }
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(tab));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        const next = tabs[(index + 1) % tabs.length];
-        next.focus();
-        activate(next);
-      } else if (e.key === 'ArrowLeft') {
-        const prev = tabs[(index - 1 + tabs.length) % tabs.length];
-        prev.focus();
-        activate(prev);
-      }
-    });
-  });
-}
-
 initLangToggle();
 initHashDemo();
-initTabs();
 initPwa();
 
 bindCopyButton(

@@ -1,22 +1,7 @@
 export type Lang = 'en' | 'zh';
 
-export interface BenchmarkItem {
-  op: string;
-  qelMs: number;
-  gitMs: number;
-}
-
 export const INSTALL_CMD =
   'curl -fsSL https://raw.githubusercontent.com/envoku/qel/main/install.sh | sh';
-
-export const BENCHMARKS: BenchmarkItem[] = [
-  { op: 'clone --depth=50', qelMs: 6, gitMs: 86 },
-  { op: 'fsck', qelMs: 822, gitMs: 1484 },
-  { op: 'log -p -20', qelMs: 84, gitMs: 132 },
-  { op: 'status', qelMs: 14, gitMs: 10 },
-  { op: 'diff', qelMs: 7, gitMs: 6 },
-  { op: 'index-pack', qelMs: 14, gitMs: 12 },
-];
 
 export const COPY = {
   en: {
@@ -37,51 +22,31 @@ export const COPY = {
     sketchHashLabel: 'SHA-1 digest',
     copy: 'Copy',
     copied: 'Copied',
-    qelMeta: 'v0.4.3 MIT OR Apache-2.0 Rust 2024',
+    qelMeta: 'MIT OR Apache-2.0 · Pure Rust',
     qelSummary:
-      'A self-contained pure-Rust Git implementation covering the core client, object store, index, packfiles and delta chains, wire protocols v0 and v2, and native SSH and HTTPS transports — no curl, ssh, or OpenSSL binaries required (ง •̀_•́)ง',
-    tabArchitecture: 'Architecture',
-    tabBenchmarks: 'Benchmarks',
-    tabInterop: 'Interop',
-    archNote:
-      'Only byte-level and wire-level crates are used externally (flate2 with zlib-rs, sha1, crc32fast, ureq with rustls, russh with tokio) — object formats, protocol negotiation, and Git semantics live in-tree (•̀ᴗ•́)و',
-    layers: [
-      {
-        name: 'Primitives',
-        desc: 'SHA-1 via RustCrypto, zlib streams via flate2/zlib-rs, CRC32, hex, atomic file writes',
-      },
-      {
-        name: 'Object & Storage',
-        desc: 'Loose objects, packfiles, .idx v2/v3/v4, OFS_DELTA and REF_DELTA chains, alternates',
-      },
-      {
-        name: 'Algorithms',
-        desc: 'Date-ordered revwalk, merge-base paint-down, Myers diff, 3-way merge, .gitignore rules',
-      },
-      {
-        name: 'Wire Protocol',
-        desc: 'pkt-line framing, protocol v0 and v2, shallow clones, native SSH via russh, HTTPS via rustls',
-      },
-    ],
-    benchIntro:
-      'Measured against GNU Git 2.43.0 on Linux x86-64 with warm filesystem cache (301 commits, 1,533 objects, ~2.6 MB tracked data) from qel/docs/BENCHMARKS.md ( •̀ ω •́ )✧',
-    interopVerifiedTitle: 'Verified with Git 2.43.0',
-    interopLimitsTitle: 'Known limitations',
-    interopVerified: [
-      'git fsck --strict passes on Qel-created repositories, including a 5 MB object stress test',
-      'Real git clones, fetches, and pushes against qel daemon, upload-pack, and receive-pack over v0 and v2',
-      'Qel clones, fetches, pulls, and pushes against git daemon, sshd, and GitHub itself',
-      'git stash pop, git am, and git apply accept stashes, format-patch output, and diffs produced by Qel',
-      'Ships with an installable agent skill via qel install-skill (๑•̀ㅂ•́)و✧',
-    ],
-    interopLimits: [
-      'SHA-256 repositories work for local operations, while wire protocol object-format=sha256 negotiation is not yet advertised',
-      '.gitattributes filters/CRLF, sparse-checkout, and GPG/SSH commit or tag signing are not yet implemented',
-      'commit-graph, reachability bitmaps, multi-pack-index, and partial clone promisor metadata are not yet written',
-      'qel daemon serves git:// without auth or TLS and is meant as a protocol endpoint, not multi-tenant hosting (´･ω･`)',
-    ],
+      'A self-contained Git implementation written in Rust — only byte- and wire-level primitives come from crates, while Git semantics live in-tree with no curl, ssh, or OpenSSL required (ง •̀_•́)ง',
     qelRepoBtn: 'View repository',
-    qelDocsBtn: 'Read benchmarks',
+    qelDocsBtn: 'Read docs',
+    principles: [
+      {
+        title: 'In-tree Git semantics',
+        desc: 'Object formats, packfiles, delta chains, and wire protocols are written in Rust instead of shelling out to git',
+      },
+      {
+        title: 'Built for real interop',
+        desc: 'Designed to speak both directions with real Git repositories, servers, and everyday developer tooling (•̀ᴗ•́)و',
+      },
+      {
+        title: 'Ready for agents too',
+        desc: 'Familiar git-style CLI paired with a built-in installable agent skill via qel install-skill (๑•̀ㅂ•́)و✧',
+      },
+    ],
+    qelLiveNote:
+      'Command reference, architecture, protocol notes, and benchmarks live in the docs synced directly from envoku/qel (・ω・)',
+    qelNavCommands: 'Commands',
+    qelNavArch: 'Architecture',
+    qelNavProtocol: 'Wire Protocol',
+    qelNavBench: 'Benchmarks',
     aboutTitle: 'How I work',
     aboutP1:
       'I like taking small steps inside real tools, reading how other people structure code, and fixing the corners I bump into (・ω・)',
@@ -116,51 +81,31 @@ export const COPY = {
     sketchHashLabel: 'SHA-1 摘要',
     copy: '复制',
     copied: '已复制',
-    qelMeta: 'v0.4.3 MIT OR Apache-2.0 Rust 2024',
+    qelMeta: 'MIT OR Apache-2.0 · 纯 Rust',
     qelSummary:
-      '自包含的纯 Rust Git 实现，覆盖核心客户端、对象库、索引、packfile 与 delta 链、v0/v2 传输协议以及原生 SSH 与 HTTPS 传输，不依赖外部 curl、ssh 或 OpenSSL (ง •̀_•́)ง',
-    tabArchitecture: '架构分层',
-    tabBenchmarks: '性能对比',
-    tabInterop: '互通与边界',
-    archNote:
-      '外部依赖仅限字节与传输层原语（flate2/zlib-rs、sha1、crc32fast、ureq/rustls、russh/tokio），对象格式、协议协商与 Git 语义全部在仓库内实现 (•̀ᴗ•́)و',
-    layers: [
-      {
-        name: '基础原语',
-        desc: 'RustCrypto SHA-1、flate2/zlib-rs 压缩流、CRC32、十六进制与原子文件写入',
-      },
-      {
-        name: '对象与存储',
-        desc: '松散对象、packfile、.idx v2/v3/v4、OFS_DELTA 与 REF_DELTA 链、alternates',
-      },
-      {
-        name: '核心算法',
-        desc: '按提交时间遍历、merge-base 涂色算法、Myers diff、三方合并与 .gitignore 规则',
-      },
-      {
-        name: '传输协议',
-        desc: 'pkt-line 帧、v0 与 v2 协议、浅克隆、基于 russh 的原生 SSH 与基于 rustls 的 HTTPS',
-      },
-    ],
-    benchIntro:
-      '在 Linux x86-64 热缓存下与 GNU Git 2.43.0 实测对比（301 次提交、1533 个对象、约 2.6 MB 跟踪数据），数据取自 qel/docs/BENCHMARKS.md ( •̀ ω •́ )✧',
-    interopVerifiedTitle: '已验证与 Git 2.43.0 互通',
-    interopLimitsTitle: '已知边界',
-    interopVerified: [
-      'Qel 创建的仓库可通过 git fsck --strict（含 5 MB 大对象压力测试）',
-      '原生 git 可通过 v0 和 v2 协议向 qel daemon、upload-pack、receive-pack 克隆、拉取与推送',
-      'Qel 可直接对接 git daemon、sshd 与 GitHub 本身完成克隆、拉取与推送',
-      'git stash pop、git am 与 git apply 可直接读取 Qel 生成的 stash、补丁和 diff',
-      '内置可安装 Agent 技能（qel install-skill）(๑•̀ㅂ•́)و✧',
-    ],
-    interopLimits: [
-      'SHA-256 仓库已支持本地操作，传输层暂未协商 object-format=sha256',
-      '暂未实现 .gitattributes 过滤与 CRLF、sparse-checkout 以及 GPG/SSH 提交和标签签名',
-      '暂未写入 commit-graph、bitmap、multi-pack-index 与 partial clone 的 promisor 元数据',
-      'qel daemon 仅提供无鉴权无 TLS 的 git:// 协议端点，不用于多租户托管 (´･ω･`)',
-    ],
+      '自包含的纯 Rust Git 实现，仅引入字节与传输层基础原语，Git 核心语义全部在仓库内实现，无需依赖 curl、ssh 或 OpenSSL (ง •̀_•́)ง',
     qelRepoBtn: '查看仓库',
-    qelDocsBtn: '查看基准文档',
+    qelDocsBtn: '阅读文档',
+    principles: [
+      {
+        title: '核心语义全在仓内',
+        desc: '对象格式、packfile、delta 链与传输协议全部用 Rust 编写，不壳调外部 git',
+      },
+      {
+        title: '面向真实互通',
+        desc: '围绕真实 Git 仓库、服务端与日常工具做双向兼容验证 (•̀ᴗ•́)و',
+      },
+      {
+        title: '同时对 Agent 友好',
+        desc: '熟悉的 git 风格命令，内置可通过 qel install-skill 安装的 Agent 技能 (๑•̀ㅂ•́)و✧',
+      },
+    ],
+    qelLiveNote:
+      '命令参考、架构分层、协议笔记与基准对比均在文档站实时同步自 envoku/qel 源仓 (・ω・)',
+    qelNavCommands: '命令参考',
+    qelNavArch: '架构分层',
+    qelNavProtocol: '传输协议',
+    qelNavBench: '性能对比',
     aboutTitle: '我的方式',
     aboutP1:
       '喜欢钻进真实工具里看源码、看别人怎么组织代码，遇到顺手能改的小问题就试着修掉 (・ω・)',

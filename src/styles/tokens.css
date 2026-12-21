@@ -441,11 +441,78 @@ textarea {
   padding-bottom: 1px;
 }
 
-.tab-area {
+/* Timeless Qel principles & docs bridge */
+.principle-grid {
   margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.principle-item {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.8vw, 26px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
+}
+
+.principle-title {
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.principle-desc {
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--ink-primary);
+}
+
+.qel-docs-bridge {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.qel-live-note {
+  font-size: 0.91rem;
+  color: var(--ink-muted);
+  max-width: 58ch;
+  line-height: 1.6;
+}
+
+.qel-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.87rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.quick-pill:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .principle-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tab-strip {
