@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'envoku-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 
 const PRECACHE_URLS = [
   '/',
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   '/manifest.webmanifest',
   '/favicon.svg',
   '/icons/icon-192.png',
+  '/icons/icon-maskable-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',
   '/icons/apple-touch-icon.png',
@@ -64,20 +65,21 @@ async function networkFirstNavigation(request) {
   }
 }
 
-async function staleWhileRevalidate(request) {
+async function staleWhileRevalidate(event, request) {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request);
 
   const networkPromise = fetch(request)
     .then((response) => {
-      if (response.ok || response.type === 'opaque') {
-        cache.put(request, response.clone());
+      if (response && (response.ok || response.type === 'opaque')) {
+        cache.put(request, response.clone()).catch(() => {});
       }
       return response;
     })
     .catch(() => null);
 
   if (cached) {
+    event.waitUntil(networkPromise);
     return cached;
   }
 
@@ -97,6 +99,6 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin || FONT_ORIGINS.has(url.origin)) {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(staleWhileRevalidate(event, request));
   }
 });

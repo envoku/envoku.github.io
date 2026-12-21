@@ -231,11 +231,17 @@ interface BeforeInstallPromptEvent extends Event {
 
 function initPwa(): void {
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
+    const register = (): void => {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
         // Ignore registration failure on unsupported or non-secure origins.
       });
-    });
+    };
+
+    if (document.readyState === 'complete') {
+      register();
+    } else {
+      window.addEventListener('load', register, { once: true });
+    }
   }
 
   const installBtn = document.getElementById('install-pwa-btn') as HTMLButtonElement | null;
@@ -251,10 +257,15 @@ function initPwa(): void {
 
   installBtn.addEventListener('click', async () => {
     if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
+    const promptEvent = deferredPrompt;
     deferredPrompt = null;
     installBtn.hidden = true;
+    try {
+      await promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch {
+      // Prompt may be rejected if already consumed or cancelled by the browser.
+    }
   });
 
   window.addEventListener('appinstalled', () => {
