@@ -1,16 +1,55 @@
 ---
 import { COPY } from '../data/site';
 
+interface Props {
+  inDocs?: boolean;
+}
+
+const { inDocs = false } = Astro.props;
 const t = COPY.en;
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top">Envoku</a>
+    <div class="brand-group">
+      <a class="wordmark" href="/">Envoku</a>
+      {inDocs && (
+        <>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <a class="brand-sub" href="/qel/">
+            <span data-lang="en">Qel Docs</span>
+            <span data-lang="zh">Qel 文档</span>
+          </a>
+        </>
+      )}
+    </div>
+
     <nav class="nav-group" aria-label="Primary">
-      <a class="nav-link" href="#qel" data-i18n="navQel">{t.navQel}</a>
-      <a class="nav-link nav-link-hide-sm" href="#about" data-i18n="navAbout">{t.navAbout}</a>
-      <a class="nav-link nav-link-hide-sm" href="#contact" data-i18n="navContact">{t.navContact}</a>
+      {inDocs ? (
+        <>
+          <a class="nav-link nav-link-hide-sm" href="/">
+            <span data-lang="en">Home</span>
+            <span data-lang="zh">主站</span>
+          </a>
+          <a class="nav-link" href="/qel/">
+            <span data-lang="en">Docs</span>
+            <span data-lang="zh">文档</span>
+          </a>
+          <a class="nav-link nav-link-hide-sm" href="https://github.com/envoku/qel" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </>
+      ) : (
+        <>
+          <a class="nav-link" href="#qel" data-i18n="navQel">{t.navQel}</a>
+          <a class="nav-link" href="/qel/">
+            <span data-lang="en">Docs</span>
+            <span data-lang="zh">文档</span>
+          </a>
+          <a class="nav-link nav-link-hide-sm" href="#about" data-i18n="navAbout">{t.navAbout}</a>
+          <a class="nav-link nav-link-hide-sm" href="#contact" data-i18n="navContact">{t.navContact}</a>
+        </>
+      )}
       <div class="lang-toggle" role="group" aria-label="Language">
         <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
         <button class="lang-btn" type="button" data-lang-btn="zh" aria-pressed="false">中文</button>

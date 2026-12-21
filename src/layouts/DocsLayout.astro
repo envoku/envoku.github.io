@@ -1,0 +1,134 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import { QEL_NAV } from '../data/qelDocs';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath: string;
+}
+
+const { title, description, currentPath } = Astro.props;
+const currentIndex = QEL_NAV.findIndex((item) => item.href === currentPath);
+const prevItem = currentIndex > 0 ? QEL_NAV[currentIndex - 1] : null;
+const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NAV[currentIndex + 1] : null;
+---
+
+<BaseLayout title={title} description={description}>
+  <Nav inDocs={true} />
+
+  <div class="wrap docs-shell">
+    <div class="docs-mobile-bar">
+      <button
+        class="docs-menu-btn"
+        type="button"
+        id="docs-menu-btn"
+        aria-expanded="false"
+        aria-controls="docs-sidebar"
+      >
+        <span data-lang="en">Docs menu</span>
+        <span data-lang="zh">文档目录</span>
+      </button>
+    </div>
+
+    <div class="docs-grid">
+      <aside class="docs-sidebar" id="docs-sidebar" aria-label="Qel documentation">
+        <div>
+          <div class="sidebar-group-title">
+            <span data-lang="en">Qel v0.4.1</span>
+            <span data-lang="zh">Qel v0.4.1</span>
+          </div>
+          <nav class="sidebar-nav">
+            {QEL_NAV.map((item) => (
+              <a
+                class="sidebar-link"
+                href={item.href}
+                aria-current={item.href === currentPath ? 'page' : undefined}
+              >
+                <span data-lang="en">{item.en}</span>
+                <span data-lang="zh">{item.zh}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="sidebar-foot">
+          <a class="sidebar-ext" href="/">
+            <span data-lang="en">Back to Envoku</span>
+            <span data-lang="zh">返回 Envoku 主站</span>
+          </a>
+          <a
+            class="sidebar-ext"
+            href="https://github.com/envoku/qel"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span data-lang="en">GitHub repository</span>
+            <span data-lang="zh">GitHub 仓库</span>
+          </a>
+        </div>
+      </aside>
+
+      <main class="docs-article">
+        <article class="docs-prose">
+          <slot />
+        </article>
+
+        {(prevItem || nextItem) && (
+          <nav class="docs-pager" aria-label="Page navigation">
+            {prevItem && (
+              <a class="pager-link" href={prevItem.href}>
+                <span class="pager-kicker">
+                  <span data-lang="en">Previous</span>
+                  <span data-lang="zh">上一页</span>
+                </span>
+                <span class="pager-title">
+                  <span data-lang="en">{prevItem.en}</span>
+                  <span data-lang="zh">{prevItem.zh}</span>
+                </span>
+              </a>
+            )}
+            {nextItem && (
+              <a class="pager-link pager-next" href={nextItem.href}>
+                <span class="pager-kicker">
+                  <span data-lang="en">Next</span>
+                  <span data-lang="zh">下一页</span>
+                </span>
+                <span class="pager-title">
+                  <span data-lang="en">{nextItem.en}</span>
+                  <span data-lang="zh">{nextItem.zh}</span>
+                </span>
+              </a>
+            )}
+          </nav>
+        )}
+      </main>
+    </div>
+  </div>
+
+  <footer class="band-ground">
+    <div class="wrap footer-inner">
+      <p class="footer-note">
+        <span data-lang="en">Qel docs by Envoku — MIT OR Apache-2.0 (・ω・)</span>
+        <span data-lang="zh">Envoku 维护的 Qel 文档 — MIT OR Apache-2.0 (・ω・)</span>
+      </p>
+      <div class="footer-links">
+        <a class="btn btn-quiet" href="/">
+          <span data-lang="en">Envoku Home</span>
+          <span data-lang="zh">返回主站</span>
+        </a>
+        <a
+          class="btn btn-quiet"
+          href="https://github.com/envoku/qel"
+          target="_blank"
+          rel="noreferrer"
+        >GitHub @Envoku/qel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/docs.ts';
+  </script>
+</BaseLayout>

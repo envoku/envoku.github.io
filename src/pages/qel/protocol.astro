@@ -1,0 +1,149 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Wire Protocol — Qel Docs"
+  description="Git smart wire protocol v0 and v2 notes as implemented in Qel"
+  currentPath="/qel/protocol/"
+>
+  <div data-lang="en">
+    <h1>Wire protocol (v0 &amp; v2)</h1>
+    <p class="docs-lead">
+      Qel implements both ends of Git's smart protocol — v0 and v2 — in-tree, including the negotiation edge cases that trip up real clients (つ✧ω✧)つ
+    </p>
+
+    <h2>Protocol v2 negotiation</h2>
+    <ul>
+      <li><code>git://</code> appends <code>\0\0version=2\0</code> to the service request; the server peeks via <code>PeekConn</code> so falling back to v0 never drops bytes</li>
+      <li><code>http(s)://</code> sends <code>Git-Protocol: version=2</code> with stateless per-command POST requests</li>
+      <li><code>ssh://</code> sets <code>GIT_PROTOCOL=version=2</code> on the remote environment</li>
+      <li>If a server returns a v0 advertisement instead of <code>version 2</code>, Qel silently falls back to v0</li>
+    </ul>
+
+    <h2>pkt-line framing</h2>
+    <div class="code-block">
+      <pre>&lt;payload-len: 4 hex&gt;&lt;payload&gt;   e.g. "0012hello world\n"
+"0000"                           flush packet (phase boundary)
+"0001" / "0002"                  delimiter / response-end</pre>
+    </div>
+
+    <h2>Edge cases that matter</h2>
+    <ul>
+      <li>v2 commands send one pkt-line per capability before <code>0001</code> — joining capabilities onto one line aborts the connection</li>
+      <li><code>done</code> is only valid in v2 <code>fetch</code> when the client advertised <code>wait-for-done</code></li>
+      <li>In v0, bare <code>ACK &lt;oid&gt;</code> follows <code>done</code> (sending <code>ready</code> makes real git fail with <code>expected ACK/NAK</code>)</li>
+      <li>Under <code>side-band-64k</code>, pack chunks ride band-1 packets capped at 65519 payload bytes, and <code>report-status</code> itself must be pkt-line framed inside band-1</li>
+      <li>Delete-only pushes send no pack stream; <code>receive-pack</code> inspects command OIDs before deciding to call <code>read_pack_stream</code></li>
+    </ul>
+
+    <h2>Transports</h2>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Scheme</th>
+            <th>Mechanism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git://</code></td>
+            <td>TCP :9418, single request pkt-line <code>git-&lt;svc&gt; &lt;path&gt;\0host=&lt;h&gt;\0</code></td>
+          </tr>
+          <tr>
+            <td><code>ssh://</code>, scp-style</td>
+            <td>Native <code>russh</code> exec channel (agent + <code>~/.ssh/id_*</code>, known_hosts accept-new); honors <code>GIT_SSH</code> / <code>GIT_SSH_COMMAND</code></td>
+          </tr>
+          <tr>
+            <td><code>http(s)://</code></td>
+            <td>Pooled <code>ureq</code>+<code>rustls</code> smart HTTP via <code>GET /info/refs</code> and <code>POST /git-&lt;svc&gt;</code></td>
+          </tr>
+          <tr>
+            <td>local path</td>
+            <td>Direct object copy (fetch) or write (push) without wire framing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Serving with <code>qel daemon</code></h2>
+    <div class="code-block">
+      <pre># upload-pack only by default (matching git daemon)
+qel daemon --port=9418 --base-path=/srv/git --export-all
+
+# enable pushes as well
+qel daemon --enable=receive-pack --export-all</pre>
+    </div>
+  </div>
+
+  <div data-lang="zh">
+    <h1>传输协议（v0 与 v2）</h1>
+    <p class="docs-lead">
+      Qel 在仓库内完整实现了 Git smart protocol 的 v0 与 v2 双端，并记录了最容易踩坑的协商细节 (つ✧ω✧)つ
+    </p>
+
+    <h2>协议 v2 协商</h2>
+    <ul>
+      <li><code>git://</code> 在服务请求后附加 <code>\0\0version=2\0</code>；服务端通过 <code>PeekConn</code> 预读判断，回退 v0 时不会丢字节</li>
+      <li><code>http(s)://</code> 携带 <code>Git-Protocol: version=2</code> 请求头，每条 v2 命令对应一次无状态 POST</li>
+      <li><code>ssh://</code> 在远端环境设置 <code>GIT_PROTOCOL=version=2</code></li>
+      <li>若服务端返回 v0 advertisement 而非 <code>version 2</code>，客户端会静默回退到 v0</li>
+    </ul>
+
+    <h2>pkt-line 帧格式</h2>
+    <div class="code-block">
+      <pre>&lt;payload-len: 4 hex&gt;&lt;payload&gt;   例如 "0012hello world\n"
+"0000"                           flush 包（阶段边界）
+"0001" / "0002"                  delimiter / response-end</pre>
+    </div>
+
+    <h2>容易踩坑的细节</h2>
+    <ul>
+      <li>v2 命令在 <code>0001</code> 前必须每条 capability 单独发一个 pkt-line，拼成一行会导致服务端断开连接</li>
+      <li>v2 <code>fetch</code> 中只有客户端声明了 <code>wait-for-done</code> 才能发送 <code>done</code></li>
+      <li>v0 收到 <code>done</code> 后应回裸 <code>ACK &lt;oid&gt;</code>（带 <code>ready</code> 会让原生 git 报 <code>expected ACK/NAK</code>）</li>
+      <li>启用 <code>side-band-64k</code> 时，pack 数据分片走 band-1（单包载荷上限 65519 字节），<code>report-status</code> 本身也须按 pkt-line 装进 band-1</li>
+      <li>纯删除推送不带 pack 流；<code>receive-pack</code> 根据命令的新 OID 决定是否调用 <code>read_pack_stream</code></li>
+    </ul>
+
+    <h2>传输方式</h2>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>协议</th>
+            <th>实现机制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git://</code></td>
+            <td>TCP :9418，单条请求 pkt-line <code>git-&lt;svc&gt; &lt;path&gt;\0host=&lt;h&gt;\0</code></td>
+          </tr>
+          <tr>
+            <td><code>ssh://</code>、scp 风格</td>
+            <td>原生 <code>russh</code> exec 通道（agent + <code>~/.ssh/id_*</code>、known_hosts accept-new）；尊重 <code>GIT_SSH</code> / <code>GIT_SSH_COMMAND</code></td>
+          </tr>
+          <tr>
+            <td><code>http(s)://</code></td>
+            <td>连接池化的 <code>ureq</code>+<code>rustls</code> 智能 HTTP（<code>GET /info/refs</code> 与 <code>POST /git-&lt;svc&gt;</code>）</td>
+          </tr>
+          <tr>
+            <td>本地路径</td>
+            <td>跳过网络帧封装，直接复制（fetch）或写入（push）对象</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>使用 <code>qel daemon</code> 提供服务</h2>
+    <div class="code-block">
+      <pre># 默认仅启用 upload-pack（与 git daemon 一致）
+qel daemon --port=9418 --base-path=/srv/git --export-all
+
+# 同时启用推送
+qel daemon --enable=receive-pack --export-all</pre>
+    </div>
+  </div>
+</DocsLayout>

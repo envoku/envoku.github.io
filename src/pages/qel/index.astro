@@ -1,0 +1,98 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { QEL_NAV } from '../../data/qelDocs';
+
+const cards = QEL_NAV.filter((item) => item.href !== '/qel/');
+---
+
+<DocsLayout
+  title="Qel Docs — Envoku"
+  description="Documentation for Qel, a self-contained pure-Rust Git implementation by Envoku"
+  currentPath="/qel/"
+>
+  <div data-lang="en">
+    <h1>Qel documentation (￣▽￣)ノ</h1>
+    <p class="docs-lead">
+      A self-contained, pure-Rust Git implementation covering the core client, object store, index, packfiles and delta chains, wire protocols v0 and v2, and native SSH and HTTPS transports — no curl, ssh, or OpenSSL binaries required (ง •̀_•́)ง
+    </p>
+
+    <h2>Quick install</h2>
+    <div class="code-block">
+      <pre>curl -fsSL https://raw.githubusercontent.com/envoku/qel/main/install.sh | sh</pre>
+    </div>
+    <p>
+      Installs the prebuilt binary for Linux or macOS (<code>x86_64</code>/<code>aarch64</code>) to <code>~/.local/bin</code> after verifying SHA-256, and installs the bundled agent skill into detected skill directories
+    </p>
+    <div class="code-block">
+      <pre>qel install-skill            # auto-detect existing agent skill dirs
+qel install-skill --all      # install into all known agent skill dirs
+qel install-skill --dir DIR  # install into a custom skills root</pre>
+    </div>
+
+    <h2>First steps</h2>
+    <div class="code-block">
+      <pre>qel init myrepo &amp;&amp; cd myrepo
+qel add file.txt
+qel commit -m "first commit"
+qel log --oneline
+qel push https://github.com/me/repo.git main:main</pre>
+    </div>
+
+    <div class="doc-note">
+      Only byte-level and wire-level primitives come from crates (<code>flate2</code> with <code>zlib-rs</code>, <code>sha1</code>, <code>crc32fast</code>, <code>ureq</code>+<code>rustls</code>, <code>russh</code>+<code>tokio</code>) — object formats, protocol negotiation, and Git semantics live in-tree (•̀ᴗ•́)و
+    </div>
+
+    <h2>Explore the docs</h2>
+    <div class="doc-card-grid">
+      {cards.map((card) => (
+        <a class="doc-card" href={card.href}>
+          <span class="doc-card-title">{card.en}</span>
+          <span class="doc-card-desc">{card.descEn}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div data-lang="zh">
+    <h1>Qel 文档 (￣▽￣)ノ</h1>
+    <p class="docs-lead">
+      自包含的纯 Rust Git 实现，覆盖核心客户端、对象库、索引、packfile 与 delta 链、v0/v2 传输协议以及原生 SSH 与 HTTPS 传输，无需外部 curl、ssh 或 OpenSSL (ง •̀_•́)ง
+    </p>
+
+    <h2>快速安装</h2>
+    <div class="code-block">
+      <pre>curl -fsSL https://raw.githubusercontent.com/envoku/qel/main/install.sh | sh</pre>
+    </div>
+    <p>
+      自动下载 Linux 或 macOS（<code>x86_64</code>/<code>aarch64</code>）预编译二进制并校验 SHA-256，安装到 <code>~/.local/bin</code>，同时将内置 Agent 技能安装到已检测到的技能目录
+    </p>
+    <div class="code-block">
+      <pre>qel install-skill            # 自动检测已有技能目录
+qel install-skill --all      # 安装到全部已知技能目录
+qel install-skill --dir DIR  # 安装到自定义目录</pre>
+    </div>
+
+    <h2>上手流程</h2>
+    <div class="code-block">
+      <pre>qel init myrepo &amp;&amp; cd myrepo
+qel add file.txt
+qel commit -m "first commit"
+qel log --oneline
+qel push https://github.com/me/repo.git main:main</pre>
+    </div>
+
+    <div class="doc-note">
+      外部依赖仅限字节与传输原语（<code>flate2</code>/<code>zlib-rs</code>、<code>sha1</code>、<code>crc32fast</code>、<code>ureq</code>+<code>rustls</code>、<code>russh</code>+<code>tokio</code>），对象格式、协议协商与 Git 语义全部在仓库内实现 (•̀ᴗ•́)و
+    </div>
+
+    <h2>浏览文档</h2>
+    <div class="doc-card-grid">
+      {cards.map((card) => (
+        <a class="doc-card" href={card.href}>
+          <span class="doc-card-title">{card.zh}</span>
+          <span class="doc-card-desc">{card.descZh}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</DocsLayout>

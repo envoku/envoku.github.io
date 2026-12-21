@@ -1,5 +1,6 @@
 ---
 import '../styles/tokens.css';
+import '../styles/docs.css';
 
 interface Props {
   title: string;
@@ -14,6 +15,12 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        var l = localStorage.getItem('envoku-lang');
+        if (l === 'zh') document.documentElement.lang = 'zh-CN';
+      } catch (e) {}
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0f6b75" />

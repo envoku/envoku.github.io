@@ -1,0 +1,89 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { COMMANDS, COMMAND_GROUPS } from '../../data/qelDocs';
+---
+
+<DocsLayout
+  title="Commands — Qel Docs"
+  description="Full command reference and flags for Qel"
+  currentPath="/qel/commands/"
+>
+  <div data-lang="en">
+    <h1>Command reference</h1>
+    <p class="docs-lead">
+      All commands accept git-style global flags before the subcommand: <code>-C &lt;dir&gt;</code>, <code>--git-dir=&lt;path&gt;</code>, <code>-c key=val</code>, <code>--version</code>, and <code>--help</code> (｡•̀ᴗ-)✧
+    </p>
+  </div>
+  <div data-lang="zh">
+    <h1>命令参考</h1>
+    <p class="docs-lead">
+      所有命令都支持在子命令前传递 git 风格全局参数：<code>-C &lt;dir&gt;</code>、<code>--git-dir=&lt;path&gt;</code>、<code>-c key=val</code>、<code>--version</code> 与 <code>--help</code> (｡•̀ᴗ-)✧
+    </p>
+  </div>
+
+  <div class="cmd-filter-wrap">
+    <input
+      id="cmd-filter"
+      class="cmd-filter"
+      type="search"
+      placeholder="Filter commands (e.g. rebase, daemon, pack)..."
+      aria-label="Filter commands"
+    />
+    <span class="cmd-count" id="cmd-count"></span>
+  </div>
+
+  {COMMAND_GROUPS.map((group) => {
+    const entries = COMMANDS.filter((c) => c.group === group.id);
+    return (
+      <section data-cmd-group>
+        <h2>
+          <span data-lang="en">{group.en}</span>
+          <span data-lang="zh">{group.zh}</span>
+        </h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>
+                  <span data-lang="en">Command</span>
+                  <span data-lang="zh">命令</span>
+                </th>
+                <th>
+                  <span data-lang="en">Notes</span>
+                  <span data-lang="zh">说明</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {entries.map((entry) => (
+                <tr
+                  data-cmd-row
+                  data-search={`${entry.usage} ${entry.en} ${entry.zh}`.toLowerCase()}
+                >
+                  <td><code>{entry.usage}</code></td>
+                  <td>
+                    <span data-lang="en">{entry.en}</span>
+                    <span data-lang="zh">{entry.zh}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  })}
+
+  <div data-lang="en">
+    <h2>Exit codes</h2>
+    <div class="doc-note">
+      <code>0</code> success, <code>1</code> differences found (<code>diff</code>) or generic failure, <code>128</code> fatal error with <code>qel: &lt;message&gt;</code> on stderr (matching git)
+    </div>
+  </div>
+  <div data-lang="zh">
+    <h2>退出码</h2>
+    <div class="doc-note">
+      <code>0</code> 成功，<code>1</code> 存在差异（<code>diff</code>）或一般失败，<code>128</code> 致命错误并在 stderr 输出 <code>qel: &lt;message&gt;</code>（与 git 一致）
+    </div>
+  </div>
+</DocsLayout>

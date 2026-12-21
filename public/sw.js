@@ -1,8 +1,14 @@
 const CACHE_PREFIX = 'envoku-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 
 const PRECACHE_URLS = [
   '/',
+  '/qel/',
+  '/qel/commands/',
+  '/qel/architecture/',
+  '/qel/protocol/',
+  '/qel/storage/',
+  '/qel/benchmarks/',
   '/offline.html',
   '/manifest.webmanifest',
   '/favicon.svg',

@@ -1,0 +1,109 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Storage Formats — Qel Docs"
+  description="On-disk Git storage formats as implemented in Qel"
+  currentPath="/qel/storage/"
+>
+  <div data-lang="en">
+    <h1>On-disk storage formats</h1>
+    <p class="docs-lead">
+      How Qel reads and writes each <code>$GIT_DIR</code> artifact following Git's on-disk format specs (｡•̀ᴗ-)✧
+    </p>
+
+    <h2>Objects (<code>objects/</code>)</h2>
+    <div class="code-block">
+      <pre>payload = "&lt;type&gt; &lt;size&gt;\0" &lt;raw&gt;           # type ∈ blob|tree|commit|tag
+oid     = SHA-1(payload)
+file    = objects/&lt;oid[0:2]&gt;/&lt;oid[2:]&gt;      # zlib(payload), mode 0444</pre>
+    </div>
+    <ul>
+      <li>Writes are atomic (<code>objects/xx/tmp.&lt;pid&gt;</code> then rename) with mode <code>0444</code></li>
+      <li>Reads check loose storage first, then every <code>objects/pack/*.idx</code>, then recursive <code>info/alternates</code> chains</li>
+    </ul>
+
+    <h2>Pack files (<code>pack-*.&#123;pack,idx&#125;</code>)</h2>
+    <div class="code-block">
+      <pre>pack  = "PACK" u32(version=2) u32(count) entry* sha1(all-preceding)
+entry = varint(type|size) [ofs-varint | ref-oid] zlib(data)
+      type: 1=commit 2=tree 3=blob 4=tag 6=OFS_DELTA 7=REF_DELTA
+idx   = "\377tOc" u32(2) fanout[256] oids crc32s offsets [u64-ext] pack-sha idx-sha</pre>
+    </div>
+    <ul>
+      <li>Reader resolves <code>OFS_DELTA</code> and <code>REF_DELTA</code> (including thin packs) with memoization; chain depth &gt; 100 verified</li>
+      <li><code>.idx</code> written is v2 with correct fanout and 64-bit offsets</li>
+    </ul>
+
+    <h2>Index (<code>index</code>)</h2>
+    <div class="code-block">
+      <pre>hdr   = "DIRC" u32(version) u32(entries)
+entry = ctime mtime dev ino mode uid gid size oid flags [ext-flags] path [pad]
+      v4: path is (strip-len varint + suffix), NUL-terminated</pre>
+    </div>
+    <ul>
+      <li>Reads v2, v3 (<code>skip-worktree</code>, <code>intent-to-add</code>), and v4 (prefix compression)</li>
+      <li>Writes v2 normally, upgrading to v3 when extended flags are present</li>
+      <li>Preserves conflict stage numbers (0–3) so <code>git status</code> and <code>ls-files -u</code> match</li>
+    </ul>
+
+    <h2>Refs, worktrees &amp; config</h2>
+    <ul>
+      <li>Loose refs shadow <code>packed-refs</code> (including peeled <code>^</code> lines); deletion clears both</li>
+      <li>Reflogs append <code>&lt;old&gt; &lt;new&gt; &lt;ident&gt;\t&lt;msg&gt;</code> matching <code>core.logAllRefUpdates</code></li>
+      <li><code>commondir</code> links shared <code>objects/</code> and <code>refs/</code> across worktrees; symlinks store mode <code>120000</code>, executables <code>100755</code></li>
+      <li>Standard INI config edits in place while keeping existing comments and layout</li>
+    </ul>
+  </div>
+
+  <div data-lang="zh">
+    <h1>磁盘存储格式</h1>
+    <p class="docs-lead">
+      Qel 按 Git 磁盘格式规范读写每个 <code>$GIT_DIR</code> 产物 (｡•̀ᴗ-)✧
+    </p>
+
+    <h2>对象（<code>objects/</code>）</h2>
+    <div class="code-block">
+      <pre>payload = "&lt;type&gt; &lt;size&gt;\0" &lt;raw&gt;           # type ∈ blob|tree|commit|tag
+oid     = SHA-1(payload)
+file    = objects/&lt;oid[0:2]&gt;/&lt;oid[2:]&gt;      # zlib(payload), mode 0444</pre>
+    </div>
+    <ul>
+      <li>写入采用原子替换（<code>objects/xx/tmp.&lt;pid&gt;</code> 后 rename）并设只读权限 <code>0444</code></li>
+      <li>读取顺序：松散对象 → <code>objects/pack/*.idx</code> → 递归 <code>info/alternates</code> 链</li>
+    </ul>
+
+    <h2>Pack 文件（<code>pack-*.&#123;pack,idx&#125;</code>）</h2>
+    <div class="code-block">
+      <pre>pack  = "PACK" u32(version=2) u32(count) entry* sha1(all-preceding)
+entry = varint(type|size) [ofs-varint | ref-oid] zlib(data)
+      type: 1=commit 2=tree 3=blob 4=tag 6=OFS_DELTA 7=REF_DELTA
+idx   = "\377tOc" u32(2) fanout[256] oids crc32s offsets [u64-ext] pack-sha idx-sha</pre>
+    </div>
+    <ul>
+      <li>读取端支持 <code>OFS_DELTA</code> 与 <code>REF_DELTA</code>（含 thin pack）递归记忆化解包，已验证链深 &gt; 100</li>
+      <li>写出 v2 格式 <code>.idx</code>，含完整 fanout 与 64 位偏移支持</li>
+    </ul>
+
+    <h2>索引（<code>index</code>）</h2>
+    <div class="code-block">
+      <pre>hdr   = "DIRC" u32(version) u32(entries)
+entry = ctime mtime dev ino mode uid gid size oid flags [ext-flags] path [pad]
+      v4: path is (strip-len varint + suffix), NUL-terminated</pre>
+    </div>
+    <ul>
+      <li>读取支持 v2、v3（<code>skip-worktree</code>、<code>intent-to-add</code>）与 v4（前缀压缩）</li>
+      <li>默认写入 v2，存在扩展标志位时自动升级为 v3</li>
+      <li>完整保留冲突阶段号（0–3），<code>git status</code> 与 <code>ls-files -u</code> 可直接识别</li>
+    </ul>
+
+    <h2>引用、工作树与配置</h2>
+    <ul>
+      <li>松散引用覆盖 <code>packed-refs</code>（含 <code>^</code> peel 行），删除时两处同步清理</li>
+      <li>reflog 按 <code>core.logAllRefUpdates</code> 追加 <code>&lt;old&gt; &lt;new&gt; &lt;ident&gt;\t&lt;msg&gt;</code></li>
+      <li>支持 <code>commondir</code> 共享 <code>objects/</code> 与 <code>refs/</code>；软链存为 <code>120000</code>，可执行位存为 <code>100755</code></li>
+      <li>标准 INI 配置原地编辑时保留原有注释与格式</li>
+    </ul>
+  </div>
+</DocsLayout>
