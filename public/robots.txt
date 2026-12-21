@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://envoku.github.io/sitemap.xml
+# LLMs index: https://envoku.github.io/llms.txt

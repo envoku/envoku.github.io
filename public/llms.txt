@@ -1,0 +1,32 @@
+# Envoku
+
+> Personal website of Envoku (student, open-source enthusiast, Rust developer) and live bilingual documentation site for Qel, a self-contained pure-Rust Git implementation.
+
+## Canonical URLs
+
+- [Envoku Home](https://envoku.github.io/): Profile, focus areas, interactive Git `hash-object` SHA-1 demo, and links to Qel
+- [Qel Documentation](https://envoku.github.io/qel/): Live bilingual (English and Simplified Chinese) docs synced directly from `envoku/qel@main`
+- [GitHub Profile](https://github.com/envoku)
+- [Qel Repository](https://github.com/envoku/qel): Source code, releases, MIT OR Apache-2.0
+
+## Qel Documentation Pages
+
+- [Overview](https://envoku.github.io/qel/): Quick install, bidirectional Git interop summary, and `qel install-skill`
+- [Commands](https://envoku.github.io/qel/commands/): Full porcelain, remote, server, worktree, bisect, submodule, and plumbing command reference
+- [Architecture](https://envoku.github.io/qel/architecture/): Bottom-up module map from byte primitives to wire protocol and CLI
+- [Wire Protocol](https://envoku.github.io/qel/protocol/): Smart protocol v0 and v2 negotiation, pkt-line framing, fetch/push edge cases, and `qel daemon`
+- [Storage Formats](https://envoku.github.io/qel/storage/): Loose objects, packfiles and `.idx` v2, index v2–v4, refs/reflogs, worktrees, and INI config
+- [Benchmarks](https://envoku.github.io/qel/benchmarks/): Performance measurements against GNU Git 2.43.0 and codec comparisons
+
+## Key Facts About Qel
+
+- Pure-Rust Git implementation with all Git semantics implemented in-tree (no shelling out to `git` for core behavior)
+- External dependencies are strictly byte- and wire-level primitives (`flate2`/`zlib-rs`, `sha1`, `sha2`, `crc32fast`, `ureq`/`rustls`, `russh`/`tokio`) — no `curl`, `ssh`, or OpenSSL binaries needed
+- Supports wire protocols v0 and v2 over `git://`, native SSH, HTTP(S), and local paths, plus server commands (`upload-pack`, `receive-pack`, `daemon`)
+- Ships with a built-in installable AI agent skill via `qel install-skill`
+- Dual-licensed under MIT OR Apache-2.0
+
+## Machine-Readable Discovery
+
+- [Sitemap](https://envoku.github.io/sitemap.xml)
+- [Robots](https://envoku.github.io/robots.txt)
