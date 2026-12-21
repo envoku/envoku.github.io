@@ -1,0 +1,260 @@
+/* Flat tonal PWA manual update toast & animations */
+.pwa-toast {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(360px, calc(100vw - 36px));
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ink-primary) 12%, transparent);
+  transform-origin: bottom right;
+  animation: pwa-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pwa-toast[hidden] {
+  display: none;
+}
+
+.pwa-toast[data-leaving='true'] {
+  animation: pwa-exit 200ms ease forwards;
+}
+
+.pwa-toast-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px 13px 16px;
+}
+
+.pwa-indicator {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.pwa-icon-spin,
+.pwa-icon-check,
+.pwa-dot {
+  display: none;
+}
+
+.pwa-icon-spin {
+  width: 20px;
+  height: 20px;
+  animation: pwa-spin 820ms linear infinite;
+}
+
+.pwa-icon-check {
+  width: 20px;
+  height: 20px;
+  color: var(--state-done);
+  animation: pwa-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pwa-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pwa-pulse 1.5s ease-in-out infinite;
+}
+
+/* State visuals */
+.pwa-toast[data-state='checking'] .pwa-icon-spin,
+.pwa-toast[data-state='updating'] .pwa-icon-spin {
+  display: block;
+}
+
+.pwa-toast[data-state='ready'] .pwa-dot {
+  display: block;
+}
+
+.pwa-toast[data-state='uptodate'] .pwa-icon-check,
+.pwa-toast[data-state='done'] .pwa-icon-check {
+  display: block;
+}
+
+.pwa-toast[data-state='error'] .pwa-dot {
+  display: block;
+  background: #b85d3b;
+  animation: none;
+}
+
+.pwa-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.pwa-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pwa-apply-btn {
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.pwa-apply-btn:hover {
+  background: #0b5962;
+}
+
+.pwa-apply-btn:active {
+  transform: translateY(1px);
+}
+
+.pwa-apply-btn[hidden] {
+  display: none;
+}
+
+.pwa-dismiss-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.pwa-dismiss-btn:hover {
+  background: var(--bg-recessed);
+  color: var(--ink-primary);
+}
+
+/* Progress track */
+.pwa-progress {
+  height: 3px;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.pwa-toast[data-state='checking'] .pwa-progress,
+.pwa-toast[data-state='updating'] .pwa-progress,
+.pwa-toast[data-state='done'] .pwa-progress {
+  background: var(--bg-recessed);
+}
+
+.pwa-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+.pwa-toast[data-state='checking'] .pwa-progress-bar {
+  width: 45%;
+  animation: pwa-sweep 1.2s ease-in-out infinite;
+}
+
+.pwa-toast[data-state='updating'] .pwa-progress-bar {
+  width: 82%;
+  animation: pwa-sweep 950ms ease-in-out infinite;
+}
+
+.pwa-toast[data-state='done'] .pwa-progress-bar {
+  width: 100%;
+  background: var(--state-done);
+  animation: none;
+}
+
+/* Footer check-update trigger spin state */
+.pwa-check-btn[data-busy='true'] {
+  color: var(--accent);
+}
+
+@keyframes pwa-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pwa-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes pwa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pwa-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pwa-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.65;
+  }
+}
+
+@keyframes pwa-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-toast,
+  .pwa-icon-spin,
+  .pwa-icon-check,
+  .pwa-dot,
+  .pwa-progress-bar {
+    animation: none !important;
+  }
+}

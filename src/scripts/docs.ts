@@ -1,3 +1,5 @@
+import { initPwa } from './pwa';
+
 const STORAGE_KEY = 'envoku-lang';
 
 function applyLang(lang: 'en' | 'zh'): void {
@@ -108,20 +110,8 @@ function initCommandFilter(): void {
   update();
 }
 
-function initSw(): void {
-  if (!('serviceWorker' in navigator)) return;
-  const register = (): void => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
-  };
-  if (document.readyState === 'complete') {
-    register();
-  } else {
-    window.addEventListener('load', register, { once: true });
-  }
-}
-
 initLangToggle();
 initMobileMenu();
 initCodeCopy();
 initCommandFilter();
-initSw();
+initPwa();

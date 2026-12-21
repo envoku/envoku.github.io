@@ -1,4 +1,5 @@
 import { COPY, INSTALL_CMD, type Lang } from '../data/site';
+import { initPwa } from './pwa';
 
 const STORAGE_KEY = 'envoku-lang';
 const EMAIL = 'envoku@icloud.com';
@@ -221,56 +222,6 @@ function initTabs(): void {
         activate(prev);
       }
     });
-  });
-}
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
-}
-
-function initPwa(): void {
-  if ('serviceWorker' in navigator) {
-    const register = (): void => {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
-        // Ignore registration failure on unsupported or non-secure origins.
-      });
-    };
-
-    if (document.readyState === 'complete') {
-      register();
-    } else {
-      window.addEventListener('load', register, { once: true });
-    }
-  }
-
-  const installBtn = document.getElementById('install-pwa-btn') as HTMLButtonElement | null;
-  if (!installBtn) return;
-
-  let deferredPrompt: BeforeInstallPromptEvent | null = null;
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e as BeforeInstallPromptEvent;
-    installBtn.hidden = false;
-  });
-
-  installBtn.addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    const promptEvent = deferredPrompt;
-    deferredPrompt = null;
-    installBtn.hidden = true;
-    try {
-      await promptEvent.prompt();
-      await promptEvent.userChoice;
-    } catch {
-      // Prompt may be rejected if already consumed or cancelled by the browser.
-    }
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    installBtn.hidden = true;
   });
 }
 
