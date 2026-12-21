@@ -6,9 +6,26 @@ import QelShowcase from '../components/QelShowcase.astro';
 import { COPY } from '../data/site';
 
 const t = COPY.en;
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Envoku',
+    url: 'https://envoku.github.io/',
+    inLanguage: ['en', 'zh-CN'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Envoku',
+    url: 'https://envoku.github.io/',
+    sameAs: ['https://github.com/envoku'],
+    knowsAbout: ['Rust', 'Git', 'Systems Programming', 'Open Source'],
+  },
+];
 ---
 
-<BaseLayout title={t.pageTitle} description={t.pageDescription}>
+<BaseLayout title="Envoku — Rust, open source, and Qel" description={t.pageDescription} jsonLd={homeJsonLd}>
   <div id="top"></div>
   <Nav />
 

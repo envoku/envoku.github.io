@@ -15,11 +15,41 @@ interface Props {
 
 const { title, titleZh, description, currentPath, sourceEn, sourceZh } = Astro.props;
 const currentIndex = QEL_NAV.findIndex((item) => item.href === currentPath);
+const currentItem = currentIndex >= 0 ? QEL_NAV[currentIndex] : null;
 const prevItem = currentIndex > 0 ? QEL_NAV[currentIndex - 1] : null;
 const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NAV[currentIndex + 1] : null;
+
+const docJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: 'Qel',
+    description: 'A self-contained pure-Rust Git implementation covering core client, storage, wire protocols v0 and v2, and native SSH/HTTPS transports',
+    codeRepository: 'https://github.com/envoku/qel',
+    programmingLanguage: 'Rust',
+    license: 'https://github.com/envoku/qel/blob/main/LICENSE-MIT',
+    version: meta.version,
+    author: {
+      '@type': 'Person',
+      name: 'Envoku',
+      url: 'https://envoku.github.io/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Envoku', item: 'https://envoku.github.io/' },
+      { '@type': 'ListItem', position: 2, name: 'Qel Docs', item: 'https://envoku.github.io/qel/' },
+      ...(currentItem && currentItem.slug !== 'overview'
+        ? [{ '@type': 'ListItem', position: 3, name: currentItem.en, item: `https://envoku.github.io${currentItem.href}` }]
+        : []),
+    ],
+  },
+];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ogType="article" jsonLd={docJsonLd}>
   <Nav inDocs={true} />
 
   <div class="wrap docs-wrap docs-shell" data-title-en={title} data-title-zh={titleZh ?? title}>
