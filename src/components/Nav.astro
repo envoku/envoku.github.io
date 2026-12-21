@@ -10,7 +10,7 @@ const t = COPY.en;
 ---
 
 <header class="site-header">
-  <div class="wrap header-inner">
+  <div class:list={['wrap', 'header-inner', inDocs && 'docs-wrap']}>
     <div class="brand-group">
       <a class="wordmark" href="/">Envoku</a>
       {inDocs && (
