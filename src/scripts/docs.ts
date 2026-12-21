@@ -39,10 +39,24 @@ function initMobileMenu(): void {
   });
 }
 
-function initCodeCopy(): void {
-  document.querySelectorAll<HTMLElement>('.code-block').forEach((block) => {
-    const pre = block.querySelector('pre');
-    if (!pre) return;
+function enhanceTables(): void {
+  document.querySelectorAll<HTMLTableElement>('.doc-md table').forEach((table) => {
+    if (table.parentElement?.classList.contains('doc-table-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'doc-table-wrap';
+    table.parentNode?.insertBefore(wrap, table);
+    wrap.appendChild(table);
+    table.classList.add('doc-table');
+  });
+}
+
+function enhanceCodeBlocks(): void {
+  document.querySelectorAll<HTMLPreElement>('.doc-md pre').forEach((pre) => {
+    if (pre.parentElement?.classList.contains('code-block')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'code-block';
+    pre.parentNode?.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -74,44 +88,12 @@ function initCodeCopy(): void {
       }, 1500);
     });
 
-    block.appendChild(btn);
+    wrap.appendChild(btn);
   });
-}
-
-function initCommandFilter(): void {
-  const input = document.getElementById('cmd-filter') as HTMLInputElement | null;
-  const countEl = document.getElementById('cmd-count');
-  if (!input) return;
-
-  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-cmd-row]'));
-  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-cmd-group]'));
-
-  const update = (): void => {
-    const q = input.value.trim().toLowerCase();
-    let visible = 0;
-
-    rows.forEach((row) => {
-      const match = !q || (row.dataset.search ?? '').includes(q);
-      row.hidden = !match;
-      if (match) visible++;
-    });
-
-    groups.forEach((group) => {
-      const hasVisible = group.querySelectorAll('[data-cmd-row]:not([hidden])').length > 0;
-      group.hidden = !hasVisible;
-    });
-
-    if (countEl) {
-      countEl.textContent = `${visible} / ${rows.length}`;
-    }
-  };
-
-  input.addEventListener('input', update);
-  update();
 }
 
 initLangToggle();
 initMobileMenu();
-initCodeCopy();
-initCommandFilter();
+enhanceTables();
+enhanceCodeBlocks();
 initPwa();

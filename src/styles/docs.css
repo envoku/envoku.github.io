@@ -267,8 +267,43 @@ html[lang='zh-CN'] [data-lang='en'] {
   font-family: var(--font-mono);
   font-size: 0.86rem;
   line-height: 1.72;
-  color: var(--ink-primary);
+  color: var(--ink-primary) !important;
+  background: transparent !important;
   white-space: pre;
+  overflow-x: auto;
+}
+
+.doc-md blockquote {
+  margin: 4px 0;
+  background: var(--bg-ground);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 16px 20px;
+  color: var(--ink-muted);
+}
+
+.doc-md hr {
+  border: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink-muted) 16%, transparent);
+  margin: 16px 0;
+}
+
+.doc-md h4 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin: 8px 0 0;
+  color: var(--ink-primary);
+}
+
+.doc-md .doc-table td code {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.doc-md .doc-table tr td:first-child {
+  font-weight: 500;
 }
 
 .code-block .copy-mini {

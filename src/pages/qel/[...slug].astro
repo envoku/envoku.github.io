@@ -1,0 +1,54 @@
+---
+import type { MarkdownInstance } from 'astro';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { QEL_NAV, type DocNavItem } from '../../data/qelDocs';
+
+export async function getStaticPaths() {
+  const enModules = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
+    '../../generated/qel/en/*.md',
+    { eager: true },
+  );
+  const zhModules = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
+    '../../generated/qel/zh/*.md',
+    { eager: true },
+  );
+
+  return QEL_NAV.map((item) => {
+    const enMod = enModules[`../../generated/qel/en/${item.slug}.md`];
+    const zhMod = zhModules[`../../generated/qel/zh/${item.slug}.md`];
+    return {
+      params: { slug: item.slug === 'overview' ? undefined : item.slug },
+      props: {
+        item,
+        EnContent: enMod.Content,
+        ZhContent: zhMod.Content,
+      },
+    };
+  });
+}
+
+interface Props {
+  item: DocNavItem;
+  EnContent: MarkdownInstance<Record<string, unknown>>['Content'];
+  ZhContent: MarkdownInstance<Record<string, unknown>>['Content'];
+}
+
+const { item, EnContent, ZhContent } = Astro.props;
+const title = item.slug === 'overview' ? 'Qel Docs — Envoku' : `${item.en} — Qel Docs`;
+const description = `Qel documentation — ${item.en}, synced directly from envoku/qel`;
+---
+
+<DocsLayout
+  title={title}
+  description={description}
+  currentPath={item.href}
+  sourceEn={item.sourceEn}
+  sourceZh={item.sourceZh}
+>
+  <div class="doc-md" data-lang="en">
+    <EnContent />
+  </div>
+  <div class="doc-md" data-lang="zh">
+    <ZhContent />
+  </div>
+</DocsLayout>

@@ -6,4 +6,9 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'always',
   },
+  markdown: {
+    shikiConfig: {
+      theme: 'github-light',
+    },
+  },
 });

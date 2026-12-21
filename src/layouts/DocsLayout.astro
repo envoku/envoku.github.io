@@ -2,14 +2,17 @@
 import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import { QEL_NAV } from '../data/qelDocs';
+import meta from '../generated/qel/meta.json';
 
 interface Props {
   title: string;
   description: string;
   currentPath: string;
+  sourceEn?: string;
+  sourceZh?: string;
 }
 
-const { title, description, currentPath } = Astro.props;
+const { title, description, currentPath, sourceEn, sourceZh } = Astro.props;
 const currentIndex = QEL_NAV.findIndex((item) => item.href === currentPath);
 const prevItem = currentIndex > 0 ? QEL_NAV[currentIndex - 1] : null;
 const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NAV[currentIndex + 1] : null;
@@ -36,8 +39,7 @@ const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NA
       <aside class="docs-sidebar" id="docs-sidebar" aria-label="Qel documentation">
         <div>
           <div class="sidebar-group-title">
-            <span data-lang="en">Qel v0.4.1</span>
-            <span data-lang="zh">Qel v0.4.1</span>
+            <span>Qel v{meta.version}</span>
           </div>
           <nav class="sidebar-nav">
             {QEL_NAV.map((item) => (
@@ -54,18 +56,27 @@ const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NA
         </div>
 
         <div class="sidebar-foot">
+          {sourceEn && (
+            <a
+              class="sidebar-ext"
+              data-lang="en"
+              href={`https://github.com/envoku/qel/blob/main/${sourceEn}`}
+              target="_blank"
+              rel="noreferrer"
+            >Source on GitHub</a>
+          )}
+          {sourceZh && (
+            <a
+              class="sidebar-ext"
+              data-lang="zh"
+              href={`https://github.com/envoku/qel/blob/main/${sourceZh}`}
+              target="_blank"
+              rel="noreferrer"
+            >查看 GitHub 源文件</a>
+          )}
           <a class="sidebar-ext" href="/">
             <span data-lang="en">Back to Envoku</span>
             <span data-lang="zh">返回 Envoku 主站</span>
-          </a>
-          <a
-            class="sidebar-ext"
-            href="https://github.com/envoku/qel"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span data-lang="en">GitHub repository</span>
-            <span data-lang="zh">GitHub 仓库</span>
           </a>
         </div>
       </aside>
@@ -110,8 +121,8 @@ const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NA
   <footer class="band-ground">
     <div class="wrap docs-wrap footer-inner">
       <p class="footer-note">
-        <span data-lang="en">Qel docs by Envoku — MIT OR Apache-2.0 (・ω・)</span>
-        <span data-lang="zh">Envoku 维护的 Qel 文档 — MIT OR Apache-2.0 (・ω・)</span>
+        <span data-lang="en">Synced from envoku/qel@main (v{meta.version}) (・ω・)</span>
+        <span data-lang="zh">实时同步自 envoku/qel@main（v{meta.version}）(・ω・)</span>
       </p>
       <div class="footer-links">
         <button class="btn btn-quiet pwa-check-btn" type="button" data-pwa-check hidden>
