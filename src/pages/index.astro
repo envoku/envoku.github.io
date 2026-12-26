@@ -11,6 +11,7 @@ const homeJsonLd = [
     '@type': 'WebSite',
     name: 'Envoku',
     url: 'https://envoku.github.io/',
+    description: t.pageDescription,
     inLanguage: ['en', 'zh-CN'],
   },
   {
@@ -19,7 +20,38 @@ const homeJsonLd = [
     name: 'Envoku',
     url: 'https://envoku.github.io/',
     sameAs: ['https://github.com/envoku', 'https://x.com/envokuio'],
-    knowsAbout: ['Rust', 'Git', 'TypeScript', 'Systems Programming', 'Open Source'],
+    knowsAbout: [
+      'Rust',
+      'TypeScript',
+      'JavaScript',
+      'Git',
+      'Systems Programming',
+      'Electron',
+      'Cloudflare Workers',
+      'Open Source',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Public projects by Envoku',
+    itemListElement: PROJECTS.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'SoftwareSourceCode',
+        name: project.name,
+        url: `https://envoku.github.io${project.docsUrl}`,
+        codeRepository: project.repoUrl,
+        programmingLanguage: project.language,
+        description: project.summary.en,
+        author: {
+          '@type': 'Person',
+          name: 'Envoku',
+          url: 'https://envoku.github.io/',
+        },
+      },
+    })),
   },
 ];
 ---

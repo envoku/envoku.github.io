@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Envoku",
   "short_name": "Envoku",
-  "description": "Personal site of Envoku — Rust, open source, and Qel",
+  "description": "Personal site and docs hub of Envoku \u2014 Qel, Vela, Vela Plugins, and Dotlo Auth",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
@@ -10,7 +10,10 @@
   "orientation": "any",
   "theme_color": "#0f6b75",
   "background_color": "#eef2f5",
-  "categories": ["developer", "utilities"],
+  "categories": [
+    "developer",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",

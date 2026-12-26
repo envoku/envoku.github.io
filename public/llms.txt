@@ -1,32 +1,60 @@
 # Envoku
 
-> Personal website of Envoku (student, open-source enthusiast, Rust developer) and live bilingual documentation site for Qel, a self-contained pure-Rust Git implementation.
+> Personal website and live documentation hub of Envoku (student, open-source enthusiast, Rust and TypeScript developer). Hosts documentation synced directly from GitHub for Qel, Vela, Vela Plugins, and Dotlo Auth.
 
-## Canonical URLs
+## Profile & Canonical URLs
 
-- [Envoku Home](https://envoku.github.io/): Profile, focus areas, interactive Git `hash-object` SHA-1 demo, and links to Qel
-- [Qel Documentation](https://envoku.github.io/qel/): Live bilingual (English and Simplified Chinese) docs synced directly from `envoku/qel@main`
-- [GitHub Profile](https://github.com/envoku)
-- [Qel Repository](https://github.com/envoku/qel): Source code, releases, MIT OR Apache-2.0
+- [Envoku Home](https://envoku.github.io/): Profile, public project directory, working style, and contact links
+- [GitHub Profile](https://github.com/envoku): `@envoku`
+- [X Profile](https://x.com/envokuio): `@envokuio`
+- Email: `envoku@icloud.com`
 
-## Qel Documentation Pages
+## Public Projects
 
-- [Overview](https://envoku.github.io/qel/): Quick install, bidirectional Git interop summary, and `qel install-skill`
-- [Commands](https://envoku.github.io/qel/commands/): Full porcelain, remote, server, worktree, bisect, submodule, and plumbing command reference
+All four featured projects are equal in weight and maintained as public repositories under `envoku`:
+
+- [Qel](https://envoku.github.io/qel/) ([GitHub](https://github.com/envoku/qel)) — Rust — Self-contained pure-Rust Git implementation with wire protocol v0/v2, native SSH/HTTPS transports, bidirectional Git interop, and a built-in agent skill
+- [Vela](https://envoku.github.io/vela/) ([GitHub](https://github.com/envoku/vela)) — TypeScript — Minimalist, plugin-first, resource-conscious Electron desktop browser with isolated UtilityProcess extensions and idle tab suspension
+- [Vela Plugins](https://envoku.github.io/vela-plugins/) ([GitHub](https://github.com/envoku/vela-plugins)) — JavaScript — Official external `.vela` v0.1 plugins and registry index for Vela Browser, packaged and published via GitHub Actions
+- [Dotlo Auth](https://envoku.github.io/dotlo-auth/) ([GitHub](https://github.com/envoku/dotlo-auth)) — TypeScript — Zero-knowledge multi-account web TOTP authenticator on Cloudflare Workers and D1 with client-side AES-GCM encryption and offline cache
+
+## Documentation Index
+
+### Qel (Bilingual: English and Simplified Chinese)
+
+- [Overview](https://envoku.github.io/qel/): Quick install, Git interop summary, and `qel install-skill`
+- [Commands](https://envoku.github.io/qel/commands/): Porcelain, remote, server, worktree, bisect, submodule, and plumbing reference
 - [Architecture](https://envoku.github.io/qel/architecture/): Bottom-up module map from byte primitives to wire protocol and CLI
 - [Wire Protocol](https://envoku.github.io/qel/protocol/): Smart protocol v0 and v2 negotiation, pkt-line framing, fetch/push edge cases, and `qel daemon`
 - [Storage Formats](https://envoku.github.io/qel/storage/): Loose objects, packfiles and `.idx` v2, index v2–v4, refs/reflogs, worktrees, and INI config
 - [Benchmarks](https://envoku.github.io/qel/benchmarks/): Performance measurements against GNU Git 2.43.0 and codec comparisons
 
-## Key Facts About Qel
+### Vela
 
-- Pure-Rust Git implementation with all Git semantics implemented in-tree (no shelling out to `git` for core behavior)
-- External dependencies are strictly byte- and wire-level primitives (`flate2`/`zlib-rs`, `sha1`, `sha2`, `crc32fast`, `ureq`/`rustls`, `russh`/`tokio`) — no `curl`, `ssh`, or OpenSSL binaries needed
-- Supports wire protocols v0 and v2 over `git://`, native SSH, HTTP(S), and local paths, plus server commands (`upload-pack`, `receive-pack`, `daemon`)
-- Ships with a built-in installable AI agent skill via `qel install-skill`
-- Dual-licensed under MIT OR Apache-2.0
+- [Overview](https://envoku.github.io/vela/): Architecture summary, built-in modules, shortcuts, and highlights
+- [Plugin Development](https://envoku.github.io/vela/plugin-development/): Authoring extensions with `@vela-browser/sdk`
+- [Plugin Format](https://envoku.github.io/vela/plugin-format/): Specification for `.vela` v0.1 packages and capability gating
+- [Technical Design](https://envoku.github.io/vela/technical-design/): Kernel, renderer, extension runtime, and resource governance design
+- [Vela SDK](https://envoku.github.io/vela/sdk/): SDK README and packaging guide
+
+### Vela Plugins
+
+- [Overview](https://envoku.github.io/vela-plugins/): Plugin source URL and registry build policy
+- [Calendar Plugin](https://envoku.github.io/vela-plugins/calendar/): Monthly calendar, week number, today highlight, and local schedule management
+
+### Dotlo Auth
+
+- [Overview](https://envoku.github.io/dotlo-auth/): Zero-knowledge client crypto (`PBKDF2-SHA256` + `HKDF-SHA256` + `AES-GCM-256`), Cloudflare Workers + D1 backend, and offline PWA support
+
+## Key Technical Facts
+
+- **Qel**: Git semantics live in-tree in Rust with no shelling out to `git`, `curl`, `ssh`, or OpenSSL; dual-licensed MIT OR Apache-2.0
+- **Vela**: Built with Electron, TypeScript, React 19, Tailwind CSS v4, and Zustand; both built-in modules and external `.vela` plugins run in isolated `UtilityProcess` instances
+- **Vela Plugins**: External registry index published at `https://github.com/envoku/vela-plugins/releases/latest/download/index.json`
+- **Dotlo Auth**: Master password derives separate auth and vault keys in the browser; the server stores only encrypted token blobs in D1
 
 ## Machine-Readable Discovery
 
 - [Sitemap](https://envoku.github.io/sitemap.xml)
 - [Robots](https://envoku.github.io/robots.txt)
+- [Web App Manifest](https://envoku.github.io/manifest.webmanifest)
