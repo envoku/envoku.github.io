@@ -1,0 +1,37 @@
+---
+import { COPY, PROJECTS } from '../data/site';
+
+const t = COPY.en;
+---
+
+<section id="projects" class="band-surface">
+  <div class="wrap">
+    <div class="projects-head">
+      <h2 class="section-title" data-i18n="projectsTitle">{t.projectsTitle}</h2>
+      <p class="projects-lead" data-i18n="projectsLead">{t.projectsLead}</p>
+    </div>
+
+    <div class="projects-grid">
+      {PROJECTS.map((project) => (
+        <article class="project-card">
+          <div class="project-top">
+            <h3 class="project-name">{project.name}</h3>
+            <span class="project-lang">{project.language}</span>
+          </div>
+          <span class="project-tag" data-project-tag={project.id}>{project.tag.en}</span>
+          <p class="project-desc" data-project-summary={project.id}>{project.summary.en}</p>
+          <div class="project-foot">
+            <a
+              class="project-link"
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="projectsViewRepo"
+            >{t.projectsViewRepo}</a>
+            <span class="project-repo">{project.repoLabel}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -733,6 +733,108 @@ textarea {
   background: var(--bar-git);
 }
 
+
+/* Other Projects */
+.projects-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: clamp(24px, 3.5vw, 34px);
+}
+
+.projects-head .section-title {
+  margin-bottom: 0;
+}
+
+.projects-lead {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 64ch;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 20px);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 2.6vw, 24px);
+  background: var(--bg-ground);
+  border-radius: var(--radius-lg);
+}
+
+.project-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-name {
+  font-size: 1.16rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.project-lang {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.project-tag {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.project-desc {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-primary);
+  flex: 1 1 auto;
+}
+
+.project-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.project-link:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.project-repo {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
 /* About & Focus */
 .about-grid {
   display: grid;
@@ -757,7 +859,7 @@ textarea {
 }
 
 .focus-panel {
-  background: var(--bg-ground);
+  background: var(--bg-surface);
   border-radius: var(--radius-lg);
   padding: clamp(22px, 3vw, 28px);
 }
@@ -775,7 +877,7 @@ textarea {
 
 .focus-item {
   padding: 12px 16px;
-  background: var(--bg-surface);
+  background: var(--bg-ground);
   border-radius: var(--radius-md);
   font-size: 0.94rem;
   line-height: 1.5;
@@ -837,6 +939,7 @@ textarea {
   .hero-grid,
   .about-grid,
   .interop-grid,
+  .projects-grid,
   .qel-top {
     grid-template-columns: 1fr;
   }

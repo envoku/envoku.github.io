@@ -1,4 +1,4 @@
-import { COPY, INSTALL_CMD, type Lang } from '../data/site';
+import { COPY, INSTALL_CMD, PROJECTS, type Lang } from '../data/site';
 import { initPwa } from './pwa';
 
 const STORAGE_KEY = 'envoku-lang';
@@ -66,6 +66,13 @@ function applyLang(lang: Lang): void {
 
   renderPrinciples(document.getElementById('principle-grid'), dict.principles);
   renderFocus(document.getElementById('focus-items'), dict.focusItems);
+
+  PROJECTS.forEach((project) => {
+    const tagEl = document.querySelector<HTMLElement>(`[data-project-tag="${project.id}"]`);
+    if (tagEl) tagEl.textContent = project.tag[lang];
+    const summaryEl = document.querySelector<HTMLElement>(`[data-project-summary="${project.id}"]`);
+    if (summaryEl) summaryEl.textContent = project.summary[lang];
+  });
 
   document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === lang));

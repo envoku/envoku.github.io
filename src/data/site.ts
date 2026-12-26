@@ -1,13 +1,72 @@
 export type Lang = 'en' | 'zh';
 
+export interface ProjectItem {
+  id: string;
+  name: string;
+  repoUrl: string;
+  repoLabel: string;
+  language: string;
+  tag: Record<Lang, string>;
+  summary: Record<Lang, string>;
+}
+
 export const INSTALL_CMD =
   'curl -fsSL https://raw.githubusercontent.com/envoku/qel/main/install.sh | sh';
+
+export const PROJECTS: readonly ProjectItem[] = [
+  {
+    id: 'vela',
+    name: 'Vela',
+    repoUrl: 'https://github.com/envoku/vela',
+    repoLabel: 'envoku/vela',
+    language: 'TypeScript',
+    tag: {
+      en: 'Desktop Browser',
+      zh: '桌面浏览器',
+    },
+    summary: {
+      en: 'Minimalist, plugin-first, resource-conscious Electron browser with isolated UtilityProcess extensions and idle tab suspension',
+      zh: '极简、插件优先且注重资源治理的 Electron 浏览器，支持独立 UtilityProcess 扩展与后台标签自动休眠',
+    },
+  },
+  {
+    id: 'vela-plugins',
+    name: 'Vela Plugins',
+    repoUrl: 'https://github.com/envoku/vela-plugins',
+    repoLabel: 'envoku/vela-plugins',
+    language: 'JavaScript',
+    tag: {
+      en: 'Plugin Registry',
+      zh: '插件源',
+    },
+    summary: {
+      en: 'Official external .vela v0.1 plugins and registry index for Vela Browser, built and published via GitHub Actions',
+      zh: 'Vela 浏览器的官方外部 .vela v0.1 插件仓库与索引源，由 GitHub Actions 自动打包发布',
+    },
+  },
+  {
+    id: 'dotlo-auth',
+    name: 'Dotlo Auth',
+    repoUrl: 'https://github.com/envoku/dotlo-auth',
+    repoLabel: 'envoku/dotlo-auth',
+    language: 'TypeScript',
+    tag: {
+      en: 'Web TOTP PWA',
+      zh: '零知识 TOTP',
+    },
+    summary: {
+      en: 'Zero-knowledge multi-account web TOTP authenticator on Cloudflare Workers and D1 with client-side AES-GCM encryption and offline cache',
+      zh: '基于 Cloudflare Workers 与 D1 的零知识多账户网页 TOTP 验证器，支持端侧 AES-GCM 加密与离线缓存',
+    },
+  },
+];
 
 export const COPY = {
   en: {
     pageTitle: 'Envoku',
-    pageDescription: 'Personal site of Envoku — student, open-source enthusiast, Rust fan, and author of Qel',
+    pageDescription: 'Personal site of Envoku — student, open-source enthusiast, Rust fan, and builder of Qel, Vela, and Dotlo Auth',
     navQel: 'Qel',
+    navProjects: 'Projects',
     navAbout: 'About',
     navContact: 'Contact',
     heroTitle: "Hi, I'm Envoku",
@@ -47,6 +106,10 @@ export const COPY = {
     qelNavArch: 'Architecture',
     qelNavProtocol: 'Wire Protocol',
     qelNavBench: 'Benchmarks',
+    projectsTitle: 'Other projects',
+    projectsLead:
+      'More public repositories on GitHub spanning desktop tooling, browser extensions, and zero-knowledge web apps (・ω・)',
+    projectsViewRepo: 'View repository',
     aboutTitle: 'How I work',
     aboutP1:
       'I like taking small steps inside real tools, reading how other people structure code, and fixing the corners I bump into (・ω・)',
@@ -55,18 +118,21 @@ export const COPY = {
     focusTitle: 'Current focus',
     focusItems: [
       'Systems programming and CLI tools in Rust (ง •̀_•́)ง',
+      'Web technologies, exploring TypeScript and React',
       'Developer tooling, internals, and AI-assisted workflows',
       'Git, Linux, Markdown, and small open-source fixes (•̀ᴗ•́)و',
     ],
     footerNote: 'Still figuring out what to build next, and enjoying the detour',
     footerGithub: 'GitHub @Envoku',
+    footerX: 'X @envokuio',
     footerEmailCopied: 'Email copied',
     installApp: 'Install app',
   },
   zh: {
     pageTitle: 'Envoku',
-    pageDescription: 'Envoku 的个人主页：学生、开源爱好者、Rust 玩家，也是 Qel 的作者',
+    pageDescription: 'Envoku 的个人主页：学生、开源爱好者、Rust 玩家，也是 Qel、Vela 与 Dotlo Auth 的作者',
     navQel: 'Qel',
+    navProjects: '项目',
     navAbout: '关于',
     navContact: '联系',
     heroTitle: '你好，我是 Envoku',
@@ -106,6 +172,10 @@ export const COPY = {
     qelNavArch: '架构分层',
     qelNavProtocol: '传输协议',
     qelNavBench: '性能对比',
+    projectsTitle: '其他项目',
+    projectsLead:
+      'GitHub 上的其他公开项目，涵盖桌面浏览器、插件生态与零知识网页工具 (・ω・)',
+    projectsViewRepo: '查看仓库',
     aboutTitle: '我的方式',
     aboutP1:
       '喜欢钻进真实工具里看源码、看别人怎么组织代码，遇到顺手能改的小问题就试着修掉 (・ω・)',
@@ -114,11 +184,13 @@ export const COPY = {
     focusTitle: '最近关注',
     focusItems: [
       '用 Rust 写系统工具与 CLI (ง •̀_•́)ง',
+      'Web 技术，正在探索 TypeScript 与 React',
       '开发者工具、底层原理与 AI 辅助工作流',
       'Git、Linux、Markdown 与小型开源修复 (•̀ᴗ•́)و',
     ],
     footerNote: '还在琢磨下一个想做的东西，挺享受这段绕路',
     footerGithub: 'GitHub @Envoku',
+    footerX: 'X @envokuio',
     footerEmailCopied: '已复制邮箱',
     installApp: '安装应用',
   },

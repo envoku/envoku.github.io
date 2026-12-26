@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import HashObjectDemo from '../components/HashObjectDemo.astro';
 import QelShowcase from '../components/QelShowcase.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
 import { COPY } from '../data/site';
 
 const t = COPY.en;
@@ -19,13 +20,13 @@ const homeJsonLd = [
     '@type': 'Person',
     name: 'Envoku',
     url: 'https://envoku.github.io/',
-    sameAs: ['https://github.com/envoku'],
-    knowsAbout: ['Rust', 'Git', 'Systems Programming', 'Open Source'],
+    sameAs: ['https://github.com/envoku', 'https://x.com/envokuio'],
+    knowsAbout: ['Rust', 'Git', 'TypeScript', 'Systems Programming', 'Open Source'],
   },
 ];
 ---
 
-<BaseLayout title="Envoku — Rust, open source, and Qel" description={t.pageDescription} jsonLd={homeJsonLd}>
+<BaseLayout title="Envoku — Rust, open source, and tools" description={t.pageDescription} jsonLd={homeJsonLd}>
   <div id="top"></div>
   <Nav />
 
@@ -54,7 +55,9 @@ const homeJsonLd = [
 
     <QelShowcase />
 
-    <section id="about" class="band-surface">
+    <ProjectsSection />
+
+    <section id="about" class="band-recessed">
       <div class="wrap about-grid">
         <div>
           <h2 class="section-title" data-i18n="aboutTitle">{t.aboutTitle}</h2>
@@ -95,6 +98,13 @@ const homeJsonLd = [
           rel="noreferrer"
           data-i18n="footerGithub"
         >{t.footerGithub}</a>
+        <a
+          class="btn btn-quiet"
+          href="https://x.com/envokuio"
+          target="_blank"
+          rel="noreferrer"
+          data-i18n="footerX"
+        >{t.footerX}</a>
         <button class="btn btn-quiet" type="button" id="copy-email-btn">envoku@icloud.com</button>
       </div>
     </div>
