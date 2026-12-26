@@ -4,7 +4,7 @@ import { COPY, PROJECTS } from '../data/site';
 const t = COPY.en;
 ---
 
-<section id="projects" class="band-surface">
+<section id="projects" class="band-recessed">
   <div class="wrap">
     <div class="projects-head">
       <h2 class="section-title" data-i18n="projectsTitle">{t.projectsTitle}</h2>
@@ -13,7 +13,7 @@ const t = COPY.en;
 
     <div class="projects-grid">
       {PROJECTS.map((project) => (
-        <article class="project-card">
+        <article class="project-card" id={project.id}>
           <div class="project-top">
             <h3 class="project-name">{project.name}</h3>
             <span class="project-lang">{project.language}</span>
@@ -29,6 +29,7 @@ const t = COPY.en;
               rel="noreferrer"
               data-i18n="projectsViewRepo"
             >{t.projectsViewRepo}</a>
+            <span class="project-repo">{project.repoLabel}</span>
           </div>
         </article>
       ))}

@@ -11,10 +11,23 @@ export interface ProjectItem {
   summary: Record<Lang, string>;
 }
 
-export const INSTALL_CMD =
-  'curl -fsSL https://raw.githubusercontent.com/envoku/qel/main/install.sh | sh';
-
 export const PROJECTS: readonly ProjectItem[] = [
+  {
+    id: 'qel',
+    name: 'Qel',
+    repoUrl: 'https://github.com/envoku/qel',
+    repoLabel: 'envoku/qel',
+    docsUrl: '/qel/',
+    language: 'Rust',
+    tag: {
+      en: 'Git Implementation',
+      zh: '纯 Rust Git',
+    },
+    summary: {
+      en: 'Self-contained pure-Rust Git implementation with wire protocol v0/v2, native SSH/HTTPS transports, full Git interop, and a built-in agent skill',
+      zh: '自包含的纯 Rust Git 实现，支持 v0/v2 传输协议、原生 SSH/HTTPS、真实 Git 互通与内置 Agent 技能',
+    },
+  },
   {
     id: 'vela',
     name: 'Vela',
@@ -68,51 +81,21 @@ export const PROJECTS: readonly ProjectItem[] = [
 export const COPY = {
   en: {
     pageTitle: 'Envoku',
-    pageDescription: 'Personal site of Envoku — student, open-source enthusiast, Rust fan, and builder of Qel, Vela, and Dotlo Auth',
-    navQel: 'Qel',
+    pageDescription:
+      'Personal site of Envoku — student, open-source enthusiast, Rust fan, and builder of Qel, Vela, Vela Plugins, and Dotlo Auth',
     navProjects: 'Projects',
     navAbout: 'About',
     navContact: 'Contact',
     heroTitle: "Hi, I'm Envoku",
     heroLead:
-      'Student, open-source enthusiast, and Rust fan (｡•̀ᴗ-)✧ I write Rust for fun and to learn, read source code, and figure out how tools work underneath',
-    heroPrimaryCta: 'Explore Qel',
+      'Student, open-source enthusiast, and Rust fan (｡•̀ᴗ-)✧ I write Rust for fun and to learn, explore TypeScript and web tooling, and figure out how tools work underneath',
+    heroPrimaryCta: 'Explore projects',
     heroSecondaryCta: 'GitHub',
-    sketchTitle: 'Qel hash-object sketch',
-    sketchSub: 'Live Web Crypto SHA-1 (つ✧ω✧)つ',
-    sketchInputLabel: 'Input text',
-    sketchHeaderLabel: 'Object framing',
-    sketchHashLabel: 'SHA-1 digest',
-    copy: 'Copy',
-    copied: 'Copied',
-    qelMeta: 'MIT OR Apache-2.0 · Pure Rust',
-    qelSummary:
-      'A self-contained Git implementation written in Rust — only byte- and wire-level primitives come from crates, while Git semantics live in-tree with no curl, ssh, or OpenSSL required (ง •̀_•́)ง',
-    qelRepoBtn: 'View repository',
-    qelDocsBtn: 'Read docs',
-    principles: [
-      {
-        title: 'In-tree Git semantics',
-        desc: 'Object formats, packfiles, delta chains, and wire protocols are written in Rust instead of shelling out to git',
-      },
-      {
-        title: 'Built for real interop',
-        desc: 'Designed to speak both directions with real Git repositories, servers, and everyday developer tooling (•̀ᴗ•́)و',
-      },
-      {
-        title: 'Ready for agents too',
-        desc: 'Familiar git-style CLI paired with a built-in installable agent skill via qel install-skill (๑•̀ㅂ•́)و✧',
-      },
-    ],
-    qelLiveNote:
-      'Command reference, architecture, protocol notes, and benchmarks live in the docs synced directly from envoku/qel (・ω・)',
-    qelNavCommands: 'Commands',
-    qelNavArch: 'Architecture',
-    qelNavProtocol: 'Wire Protocol',
-    qelNavBench: 'Benchmarks',
-    projectsTitle: 'Other projects',
+    heroIndexTitle: 'Public repositories',
+    heroIndexSub: 'Open docs synced from GitHub (・ω・)',
+    projectsTitle: 'Projects',
     projectsLead:
-      'More public repositories on GitHub spanning desktop tooling, browser extensions, and zero-knowledge web apps (・ω・)',
+      'Four public repositories covering systems tools, desktop browsing, plugin ecosystems, and zero-knowledge web apps (・ω・)',
     projectsReadDocs: 'Read docs',
     projectsViewRepo: 'View repository',
     aboutTitle: 'How I work',
@@ -135,51 +118,21 @@ export const COPY = {
   },
   zh: {
     pageTitle: 'Envoku',
-    pageDescription: 'Envoku 的个人主页：学生、开源爱好者、Rust 玩家，也是 Qel、Vela 与 Dotlo Auth 的作者',
-    navQel: 'Qel',
+    pageDescription:
+      'Envoku 的个人主页：学生、开源爱好者、Rust 玩家，也是 Qel、Vela、Vela Plugins 与 Dotlo Auth 的作者',
     navProjects: '项目',
     navAbout: '关于',
     navContact: '联系',
     heroTitle: '你好，我是 Envoku',
     heroLead:
-      '学生、开源爱好者、Rust 玩家 (｡•̀ᴗ-)✧ 写 Rust 是为了好玩和学习，喜欢读源码、修小问题，弄清楚工具底层是怎么跑起来的',
-    heroPrimaryCta: '了解 Qel',
+      '学生、开源爱好者、Rust 玩家 (｡•̀ᴗ-)✧ 写 Rust 是为了好玩和学习，也在探索 TypeScript 和 Web 工具，弄清楚工具底层是怎么跑起来的',
+    heroPrimaryCta: '浏览项目',
     heroSecondaryCta: 'GitHub',
-    sketchTitle: 'Qel hash-object 草稿台',
-    sketchSub: '浏览器实时计算 SHA-1 (つ✧ω✧)つ',
-    sketchInputLabel: '输入文本',
-    sketchHeaderLabel: '对象字节头',
-    sketchHashLabel: 'SHA-1 摘要',
-    copy: '复制',
-    copied: '已复制',
-    qelMeta: 'MIT OR Apache-2.0 · 纯 Rust',
-    qelSummary:
-      '自包含的纯 Rust Git 实现，仅引入字节与传输层基础原语，Git 核心语义全部在仓库内实现，无需依赖 curl、ssh 或 OpenSSL (ง •̀_•́)ง',
-    qelRepoBtn: '查看仓库',
-    qelDocsBtn: '阅读文档',
-    principles: [
-      {
-        title: '核心语义全在仓内',
-        desc: '对象格式、packfile、delta 链与传输协议全部用 Rust 编写，不壳调外部 git',
-      },
-      {
-        title: '面向真实互通',
-        desc: '围绕真实 Git 仓库、服务端与日常工具做双向兼容验证 (•̀ᴗ•́)و',
-      },
-      {
-        title: '同时对 Agent 友好',
-        desc: '熟悉的 git 风格命令，内置可通过 qel install-skill 安装的 Agent 技能 (๑•̀ㅂ•́)و✧',
-      },
-    ],
-    qelLiveNote:
-      '命令参考、架构分层、协议笔记与基准对比均在文档站实时同步自 envoku/qel 源仓 (・ω・)',
-    qelNavCommands: '命令参考',
-    qelNavArch: '架构分层',
-    qelNavProtocol: '传输协议',
-    qelNavBench: '性能对比',
-    projectsTitle: '其他项目',
+    heroIndexTitle: '公开项目',
+    heroIndexSub: '文档同步自 GitHub (・ω・)',
+    projectsTitle: '项目',
     projectsLead:
-      'GitHub 上的其他公开项目，涵盖桌面浏览器、插件生态与零知识网页工具 (・ω・)',
+      '四个公开仓库，涵盖系统工具、桌面浏览器、插件生态与零知识网页应用 (・ω・)',
     projectsReadDocs: '阅读文档',
     projectsViewRepo: '查看仓库',
     aboutTitle: '我的方式',

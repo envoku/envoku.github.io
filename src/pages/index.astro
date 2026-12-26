@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
-import HashObjectDemo from '../components/HashObjectDemo.astro';
-import QelShowcase from '../components/QelShowcase.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
-import { COPY } from '../data/site';
+import { COPY, PROJECTS } from '../data/site';
 
 const t = COPY.en;
 const homeJsonLd = [
@@ -26,7 +24,7 @@ const homeJsonLd = [
 ];
 ---
 
-<BaseLayout title="Envoku — Rust, open source, and tools" description={t.pageDescription} jsonLd={homeJsonLd}>
+<BaseLayout title="Envoku — Rust, TypeScript, and open source" description={t.pageDescription} jsonLd={homeJsonLd}>
   <div id="top"></div>
   <Nav />
 
@@ -38,7 +36,7 @@ const homeJsonLd = [
           <span class="hero-kaomoji" aria-hidden="true">(￣▽￣)ノ</span>
           <p class="hero-lead" data-i18n="heroLead">{t.heroLead}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#qel" data-i18n="heroPrimaryCta">{t.heroPrimaryCta}</a>
+            <a class="btn btn-primary" href="#projects" data-i18n="heroPrimaryCta">{t.heroPrimaryCta}</a>
             <a
               class="btn btn-quiet"
               href="https://github.com/envoku"
@@ -49,15 +47,29 @@ const homeJsonLd = [
           </div>
         </div>
 
-        <HashObjectDemo />
+        <aside class="hero-index" aria-label="Public projects">
+          <div class="hero-index-head">
+            <span class="hero-index-title" data-i18n="heroIndexTitle">{t.heroIndexTitle}</span>
+            <span class="hero-index-sub" data-i18n="heroIndexSub">{t.heroIndexSub}</span>
+          </div>
+          <div class="hero-index-list">
+            {PROJECTS.map((project) => (
+              <a class="hero-proj-row" href={project.docsUrl}>
+                <div class="hero-proj-main">
+                  <span class="hero-proj-name">{project.name}</span>
+                  <span class="hero-proj-tag" data-project-tag-hero={project.id}>{project.tag.en}</span>
+                </div>
+                <span class="hero-proj-lang">{project.language}</span>
+              </a>
+            ))}
+          </div>
+        </aside>
       </div>
     </section>
 
-    <QelShowcase />
-
     <ProjectsSection />
 
-    <section id="about" class="band-recessed">
+    <section id="about" class="band-surface">
       <div class="wrap about-grid">
         <div>
           <h2 class="section-title" data-i18n="aboutTitle">{t.aboutTitle}</h2>
