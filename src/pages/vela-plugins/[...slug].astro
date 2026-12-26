@@ -1,0 +1,46 @@
+---
+import type { MarkdownInstance } from 'astro';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { VELA_PLUGINS_NAV, type DocNavItem } from '../../data/docs';
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
+    '../../generated/vela-plugins/*.md',
+    { eager: true },
+  );
+
+  return VELA_PLUGINS_NAV.map((item) => {
+    const mod = modules[`../../generated/vela-plugins/${item.slug}.md`];
+    return {
+      params: { slug: item.slug === 'overview' ? undefined : item.slug },
+      props: {
+        item,
+        Content: mod.Content,
+      },
+    };
+  });
+}
+
+interface Props {
+  item: DocNavItem;
+  Content: MarkdownInstance<Record<string, unknown>>['Content'];
+}
+
+const { item, Content } = Astro.props;
+const title = item.slug === 'overview' ? 'Vela Plugins Docs — Envoku' : `${item.en} — Vela Plugins Docs`;
+const titleZh = item.slug === 'overview' ? 'Vela Plugins 文档 — Envoku' : `${item.zh} — Vela Plugins 文档`;
+const description = `Vela Plugins documentation — ${item.en}, synced directly from envoku/vela-plugins`;
+---
+
+<DocsLayout
+  projectId="vela-plugins"
+  title={title}
+  titleZh={titleZh}
+  description={description}
+  currentPath={item.href}
+  sourceEn={item.sourceEn}
+>
+  <div class="doc-md">
+    <Content />
+  </div>
+</DocsLayout>

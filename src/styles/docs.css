@@ -83,6 +83,36 @@ html[lang='zh-CN'] [data-lang='en'] {
   gap: 20px;
 }
 
+.sidebar-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-muted) 14%, transparent);
+}
+
+.sidebar-proj-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sidebar-proj-link:hover {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.sidebar-proj-link[aria-current='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .sidebar-group-title {
   font-family: var(--font-display);
   font-size: 0.86rem;

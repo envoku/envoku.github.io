@@ -1,41 +1,44 @@
 ---
 import { COPY } from '../data/site';
+import { getDocProject, type DocProjectId } from '../data/docs';
 
 interface Props {
   inDocs?: boolean;
+  docsProject?: DocProjectId;
 }
 
-const { inDocs = false } = Astro.props;
+const { inDocs = false, docsProject = 'qel' } = Astro.props;
 const t = COPY.en;
+const activeProject = inDocs ? getDocProject(docsProject) : null;
 ---
 
 <header class="site-header">
   <div class:list={['wrap', 'header-inner', inDocs && 'docs-wrap']}>
     <div class="brand-group">
       <a class="wordmark" href="/">Envoku</a>
-      {inDocs && (
+      {activeProject && (
         <>
           <span class="brand-sep" aria-hidden="true">/</span>
-          <a class="brand-sub" href="/qel/">
-            <span data-lang="en">Qel Docs</span>
-            <span data-lang="zh">Qel 文档</span>
+          <a class="brand-sub" href={activeProject.basePath}>
+            <span data-lang="en">{activeProject.docsTitleEn}</span>
+            <span data-lang="zh">{activeProject.docsTitleZh}</span>
           </a>
         </>
       )}
     </div>
 
     <nav class="nav-group" aria-label="Primary">
-      {inDocs ? (
+      {activeProject ? (
         <>
           <a class="nav-link nav-link-hide-sm" href="/">
             <span data-lang="en">Home</span>
             <span data-lang="zh">主站</span>
           </a>
-          <a class="nav-link" href="/qel/">
+          <a class="nav-link" href={activeProject.basePath}>
             <span data-lang="en">Docs</span>
             <span data-lang="zh">文档</span>
           </a>
-          <a class="nav-link nav-link-hide-sm" href="https://github.com/envoku/qel" target="_blank" rel="noreferrer">
+          <a class="nav-link nav-link-hide-sm" href={activeProject.repoUrl} target="_blank" rel="noreferrer">
             GitHub
           </a>
         </>

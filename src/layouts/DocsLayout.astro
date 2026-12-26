@@ -1,10 +1,21 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Nav from '../components/Nav.astro';
-import { QEL_NAV } from '../data/qelDocs';
-import meta from '../generated/qel/meta.json';
+import { DOCS_PROJECTS, getDocProject, type DocProjectId } from '../data/docs';
+
+interface MetaModule {
+  version: string;
+  source: string;
+  syncedAt?: string;
+}
+
+const metaModules = import.meta.glob<MetaModule>('../generated/*/meta.json', {
+  eager: true,
+  import: 'default',
+});
 
 interface Props {
+  projectId?: DocProjectId;
   title: string;
   titleZh?: string;
   description: string;
@@ -13,21 +24,28 @@ interface Props {
   sourceZh?: string;
 }
 
-const { title, titleZh, description, currentPath, sourceEn, sourceZh } = Astro.props;
-const currentIndex = QEL_NAV.findIndex((item) => item.href === currentPath);
-const currentItem = currentIndex >= 0 ? QEL_NAV[currentIndex] : null;
-const prevItem = currentIndex > 0 ? QEL_NAV[currentIndex - 1] : null;
-const nextItem = currentIndex >= 0 && currentIndex < QEL_NAV.length - 1 ? QEL_NAV[currentIndex + 1] : null;
+const { projectId = 'qel', title, titleZh, description, currentPath, sourceEn, sourceZh } = Astro.props;
+const project = getDocProject(projectId);
+const meta = metaModules[`../generated/${project.id}/meta.json`] ?? {
+  version: 'main',
+  source: `${project.repo}@main`,
+};
+const versionLabel = meta.version && meta.version !== 'main' ? `v${meta.version}` : 'main';
+
+const currentIndex = project.nav.findIndex((item) => item.href === currentPath);
+const currentItem = currentIndex >= 0 ? project.nav[currentIndex] : null;
+const prevItem = currentIndex > 0 ? project.nav[currentIndex - 1] : null;
+const nextItem = currentIndex >= 0 && currentIndex < project.nav.length - 1 ? project.nav[currentIndex + 1] : null;
 
 const docJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
-    name: 'Qel',
-    description: 'A self-contained pure-Rust Git implementation covering core client, storage, wire protocols v0 and v2, and native SSH/HTTPS transports',
-    codeRepository: 'https://github.com/envoku/qel',
-    programmingLanguage: 'Rust',
-    license: 'https://github.com/envoku/qel/blob/main/LICENSE-MIT',
+    name: project.name,
+    description: project.description,
+    codeRepository: project.repoUrl,
+    programmingLanguage: project.language,
+    ...(project.licenseUrl ? { license: project.licenseUrl } : {}),
     version: meta.version,
     author: {
       '@type': 'Person',
@@ -40,9 +58,21 @@ const docJsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Envoku', item: 'https://envoku.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'Qel Docs', item: 'https://envoku.github.io/qel/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: project.docsTitleEn,
+        item: `https://envoku.github.io${project.basePath}`,
+      },
       ...(currentItem && currentItem.slug !== 'overview'
-        ? [{ '@type': 'ListItem', position: 3, name: currentItem.en, item: `https://envoku.github.io${currentItem.href}` }]
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: currentItem.en,
+              item: `https://envoku.github.io${currentItem.href}`,
+            },
+          ]
         : []),
     ],
   },
@@ -50,7 +80,7 @@ const docJsonLd = [
 ---
 
 <BaseLayout title={title} description={description} ogType="article" jsonLd={docJsonLd}>
-  <Nav inDocs={true} />
+  <Nav inDocs={true} docsProject={project.id} />
 
   <div class="wrap docs-wrap docs-shell" data-title-en={title} data-title-zh={titleZh ?? title}>
     <div class="docs-mobile-bar">
@@ -67,13 +97,25 @@ const docJsonLd = [
     </div>
 
     <div class="docs-grid">
-      <aside class="docs-sidebar" id="docs-sidebar" aria-label="Qel documentation">
+      <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation">
+        <div class="sidebar-projects" aria-label="Projects">
+          {DOCS_PROJECTS.map((p) => (
+            <a
+              class="sidebar-proj-link"
+              href={p.basePath}
+              aria-current={p.id === project.id ? 'true' : undefined}
+            >
+              {p.name}
+            </a>
+          ))}
+        </div>
+
         <div>
           <div class="sidebar-group-title">
-            <span>Qel v{meta.version}</span>
+            <span>{project.name} {versionLabel}</span>
           </div>
           <nav class="sidebar-nav">
-            {QEL_NAV.map((item) => (
+            {project.nav.map((item) => (
               <a
                 class="sidebar-link"
                 href={item.href}
@@ -91,16 +133,16 @@ const docJsonLd = [
             <a
               class="sidebar-ext"
               data-lang="en"
-              href={`https://github.com/envoku/qel/blob/main/${sourceEn}`}
+              href={`${project.repoUrl}/blob/main/${sourceEn}`}
               target="_blank"
               rel="noreferrer"
             >Source on GitHub</a>
           )}
-          {sourceZh && (
+          {(sourceZh ?? sourceEn) && (
             <a
               class="sidebar-ext"
               data-lang="zh"
-              href={`https://github.com/envoku/qel/blob/main/${sourceZh}`}
+              href={`${project.repoUrl}/blob/main/${sourceZh ?? sourceEn}`}
               target="_blank"
               rel="noreferrer"
             >查看 GitHub 源文件</a>
@@ -152,8 +194,8 @@ const docJsonLd = [
   <footer class="band-ground">
     <div class="wrap docs-wrap footer-inner">
       <p class="footer-note">
-        <span data-lang="en">Synced from envoku/qel@main (v{meta.version}) (・ω・)</span>
-        <span data-lang="zh">实时同步自 envoku/qel@main（v{meta.version}）(・ω・)</span>
+        <span data-lang="en">Synced from {project.repo}@main ({versionLabel}) (・ω・)</span>
+        <span data-lang="zh">实时同步自 {project.repo}@main（{versionLabel}）(・ω・)</span>
       </p>
       <div class="footer-links">
         <button class="btn btn-quiet pwa-check-btn" type="button" data-pwa-check hidden>
@@ -166,10 +208,10 @@ const docJsonLd = [
         </a>
         <a
           class="btn btn-quiet"
-          href="https://github.com/envoku/qel"
+          href={project.repoUrl}
           target="_blank"
           rel="noreferrer"
-        >GitHub @Envoku/qel</a>
+        >{project.repo}</a>
       </div>
     </div>
   </footer>

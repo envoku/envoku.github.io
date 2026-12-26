@@ -21,6 +21,7 @@ const t = COPY.en;
           <span class="project-tag" data-project-tag={project.id}>{project.tag.en}</span>
           <p class="project-desc" data-project-summary={project.id}>{project.summary.en}</p>
           <div class="project-foot">
+            <a class="project-link project-link-primary" href={project.docsUrl} data-i18n="projectsReadDocs">{t.projectsReadDocs}</a>
             <a
               class="project-link"
               href={project.repoUrl}
@@ -28,7 +29,6 @@ const t = COPY.en;
               rel="noreferrer"
               data-i18n="projectsViewRepo"
             >{t.projectsViewRepo}</a>
-            <span class="project-repo">{project.repoLabel}</span>
           </div>
         </article>
       ))}

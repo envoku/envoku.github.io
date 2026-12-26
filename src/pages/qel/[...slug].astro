@@ -1,7 +1,7 @@
 ---
 import type { MarkdownInstance } from 'astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
-import { QEL_NAV, type DocNavItem } from '../../data/qelDocs';
+import { QEL_NAV, type DocNavItem } from '../../data/docs';
 
 export async function getStaticPaths() {
   const enModules = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
@@ -40,6 +40,7 @@ const description = `Qel documentation — ${item.en}, synced directly from envo
 ---
 
 <DocsLayout
+  projectId="qel"
   title={title}
   titleZh={titleZh}
   description={description}

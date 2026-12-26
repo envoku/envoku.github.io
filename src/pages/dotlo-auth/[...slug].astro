@@ -1,0 +1,46 @@
+---
+import type { MarkdownInstance } from 'astro';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { DOTLO_AUTH_NAV, type DocNavItem } from '../../data/docs';
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
+    '../../generated/dotlo-auth/*.md',
+    { eager: true },
+  );
+
+  return DOTLO_AUTH_NAV.map((item) => {
+    const mod = modules[`../../generated/dotlo-auth/${item.slug}.md`];
+    return {
+      params: { slug: item.slug === 'overview' ? undefined : item.slug },
+      props: {
+        item,
+        Content: mod.Content,
+      },
+    };
+  });
+}
+
+interface Props {
+  item: DocNavItem;
+  Content: MarkdownInstance<Record<string, unknown>>['Content'];
+}
+
+const { item, Content } = Astro.props;
+const title = item.slug === 'overview' ? 'Dotlo Auth Docs — Envoku' : `${item.en} — Dotlo Auth Docs`;
+const titleZh = item.slug === 'overview' ? 'Dotlo Auth 文档 — Envoku' : `${item.zh} — Dotlo Auth 文档`;
+const description = `Dotlo Auth documentation — ${item.en}, synced directly from envoku/dotlo-auth`;
+---
+
+<DocsLayout
+  projectId="dotlo-auth"
+  title={title}
+  titleZh={titleZh}
+  description={description}
+  currentPath={item.href}
+  sourceEn={item.sourceEn}
+>
+  <div class="doc-md">
+    <Content />
+  </div>
+</DocsLayout>

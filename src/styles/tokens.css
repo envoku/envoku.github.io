@@ -805,10 +805,20 @@ textarea {
 
 .project-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin-top: 8px;
+}
+
+.project-link-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.project-link-primary:hover {
+  background: #0b5962;
+  color: var(--accent-ink);
 }
 
 .project-link {

@@ -5,6 +5,7 @@ export interface ProjectItem {
   name: string;
   repoUrl: string;
   repoLabel: string;
+  docsUrl: string;
   language: string;
   tag: Record<Lang, string>;
   summary: Record<Lang, string>;
@@ -19,6 +20,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     name: 'Vela',
     repoUrl: 'https://github.com/envoku/vela',
     repoLabel: 'envoku/vela',
+    docsUrl: '/vela/',
     language: 'TypeScript',
     tag: {
       en: 'Desktop Browser',
@@ -34,6 +36,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     name: 'Vela Plugins',
     repoUrl: 'https://github.com/envoku/vela-plugins',
     repoLabel: 'envoku/vela-plugins',
+    docsUrl: '/vela-plugins/',
     language: 'JavaScript',
     tag: {
       en: 'Plugin Registry',
@@ -49,6 +52,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     name: 'Dotlo Auth',
     repoUrl: 'https://github.com/envoku/dotlo-auth',
     repoLabel: 'envoku/dotlo-auth',
+    docsUrl: '/dotlo-auth/',
     language: 'TypeScript',
     tag: {
       en: 'Web TOTP PWA',
@@ -109,6 +113,7 @@ export const COPY = {
     projectsTitle: 'Other projects',
     projectsLead:
       'More public repositories on GitHub spanning desktop tooling, browser extensions, and zero-knowledge web apps (・ω・)',
+    projectsReadDocs: 'Read docs',
     projectsViewRepo: 'View repository',
     aboutTitle: 'How I work',
     aboutP1:
@@ -175,6 +180,7 @@ export const COPY = {
     projectsTitle: '其他项目',
     projectsLead:
       'GitHub 上的其他公开项目，涵盖桌面浏览器、插件生态与零知识网页工具 (・ω・)',
+    projectsReadDocs: '阅读文档',
     projectsViewRepo: '查看仓库',
     aboutTitle: '我的方式',
     aboutP1:
