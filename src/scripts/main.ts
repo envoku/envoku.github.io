@@ -54,6 +54,14 @@ function applyLang(lang: Lang): void {
     if (summaryEl) summaryEl.textContent = project.summary[lang];
   });
 
+  document.querySelectorAll<HTMLElement>('[data-label-en]').forEach((el) => {
+    const label = lang === 'zh' ? el.dataset.labelZh : el.dataset.labelEn;
+    if (label) {
+      el.setAttribute('aria-label', label);
+      el.setAttribute('title', label);
+    }
+  });
+
   document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === lang));
   });
@@ -107,11 +115,15 @@ function bindCopyButton(
     }
 
     btn.dataset.copied = 'true';
-    btn.textContent = getCopiedLabel();
+    const copiedLabel = getCopiedLabel();
+    btn.setAttribute('aria-label', copiedLabel);
+    btn.setAttribute('title', copiedLabel);
     if (timer) window.clearTimeout(timer);
     timer = window.setTimeout(() => {
       delete btn.dataset.copied;
-      btn.textContent = getIdleLabel();
+      const idleLabel = getIdleLabel();
+      btn.setAttribute('aria-label', idleLabel);
+      btn.setAttribute('title', idleLabel);
     }, 1600);
   });
 }

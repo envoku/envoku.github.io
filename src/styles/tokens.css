@@ -1002,6 +1002,52 @@ textarea {
   gap: 10px;
 }
 
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-recessed);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.icon-btn:hover {
+  background: #d8e1e8;
+  color: var(--accent);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.icon-btn[hidden] {
+  display: none;
+}
+
+.icon-btn .icon-done {
+  display: none;
+}
+
+.icon-btn[data-copied='true'] {
+  background: color-mix(in srgb, var(--state-done) 14%, var(--bg-surface));
+  color: var(--state-done);
+}
+
+.icon-btn[data-copied='true'] .icon-default {
+  display: none;
+}
+
+.icon-btn[data-copied='true'] .icon-done {
+  display: block;
+}
+
+
 /* Single calm hero entrance */
 @keyframes settle {
   from {
